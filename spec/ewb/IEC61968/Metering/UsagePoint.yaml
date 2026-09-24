@@ -57,3 +57,8 @@ associations:
     targetCardinality: 0..1
     targetName: usagePointLocation
     targetDescription: Location of this usage point.
+  - source: UsagePoint
+    target: MeterReadings
+    targetCardinality: 0..*
+    targetName: MeterReading
+    targetDescription: All meter readings obtained from this usage point.
