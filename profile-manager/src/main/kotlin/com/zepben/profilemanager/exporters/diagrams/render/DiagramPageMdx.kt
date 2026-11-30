@@ -25,13 +25,15 @@ internal const val UML_DIAGRAM_COMPONENT = "@site/src/components/UmlDiagram"
  * Like the class pages, the page sets its [slug] to its file name, as otherwise Docusaurus serves a page named after
  * its folder (e.g. `Feeder/Feeder.mdx`) as the folder's index (`Feeder/`), breaking links to it.
  *
+ * The title is double quoted, as diagram names are free text that can contain YAML syntax (e.g. `13-Wires: Load`).
+ *
  * @param name The diagram's display name.
  * @param svgPath The path of the SVG, relative to the page.
  */
 internal fun diagramPageMdx(name: String, slug: String, svgPath: String): String =
     """
     |---
-    |title: $name 🔹
+    |title: ${yamlDoubleQuoted("$name 🔹")}
     |hide_table_of_contents: true
     |slug: $slug
     |sidebar_position: 99999
@@ -45,3 +47,9 @@ internal fun diagramPageMdx(name: String, slug: String, svgPath: String): String
     |
     |[View as SVG]($svgPath)
     |""".trimMargin()
+
+/**
+ * [value] as a double-quoted YAML scalar, escaping the backslashes and double quotes in it.
+ */
+internal fun yamlDoubleQuoted(value: String): String =
+    "\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
