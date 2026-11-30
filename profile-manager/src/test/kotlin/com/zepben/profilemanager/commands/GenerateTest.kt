@@ -62,7 +62,7 @@ class GenerateTest {
 
             val namesPage = out.resolve("ewb/IEC61970/Base/Core/Names.mdx").readText()
             assertTrue(namesPage.contains("import Diagram from './Names.svg';"), namesPage)
-            assertTrue(namesPage.startsWith("---\ntitle: Names"), "Front matter must come first: $namesPage")
+            assertTrue(namesPage.startsWith("---\ntitle: \"Names"), "Front matter must come first: $namesPage")
             assertTrue(namesPage.contains("import UmlDiagram from '@site/src/components/UmlDiagram';"), namesPage)
             assertTrue(
                 namesPage.contains("\n<UmlDiagram svg={Diagram} hrefAttribute='data-uml-href' />\n"),

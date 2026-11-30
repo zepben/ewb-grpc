@@ -10,7 +10,7 @@
 * The profile manager will now make minor spelling and formatting fixes on an imported CIM model.
 
 ### Fixes
-* None.
+* Generated MDX pages for diagrams will now have their titles in double-quotes.
 
 ### Notes
 * Updated `cim100` yaml spec from:
