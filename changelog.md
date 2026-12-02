@@ -17,7 +17,7 @@
   * IEC61970 CIM17 v40
   * IEC61968 CIM13 v13b
   * IEC62325 CIM03 v17b
-* Updated the JVM super pom to build with Kotlin `2.4.20`.
+* Updated the JVM super pom to build with Kotlin `2.4.21`.
 
 ## [1.10.0] - 2026-11-23
 ### Breaking Changes
