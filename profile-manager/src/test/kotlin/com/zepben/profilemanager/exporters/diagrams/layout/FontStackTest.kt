@@ -18,18 +18,18 @@ import kotlin.test.assertTrue
 class FontStackTest {
 
     @Test
-    fun `parses a CSS style list, ignoring quotes, whitespace and empty entries`() {
-        assertEquals(listOf("DejaVu Sans", "Verdana", "Arial"), FontStack.parse(" 'DejaVu Sans' ,\"Verdana\",, Arial ").families)
+    fun `parses a list, ignoring quotes, whitespace and empty entries`() {
+        assertEquals(listOf("DejaVu Sans", "Verdana", "Arial"), FontStack.parse(listOf(" 'DejaVu Sans' ", "\"Verdana\"", "", " Arial ")).families)
     }
 
     @Test
     fun `an empty stack is rejected`() {
-        assertFailsWith<IllegalArgumentException> { FontStack.parse(" , ") }
+        assertFailsWith<IllegalArgumentException> { FontStack.parse(listOf(" ", "")) }
     }
 
     @Test
     fun `resolves to the first installed family, skipping missing ones`() {
-        val font = FontStack.parse("Missing, Verdana, Arial").resolve(setOf("Arial", "Verdana"))
+        val font = FontStack.parse(listOf("Missing", "Verdana", "Arial")).resolve(setOf("Arial", "Verdana"))
 
         assertEquals("Verdana", font.family)
         assertFalse(font.isFallback)
@@ -38,12 +38,12 @@ class FontStackTest {
 
     @Test
     fun `matches installed families ignoring case, using the installed spelling`() {
-        assertEquals("DejaVu Sans", FontStack.parse("dejavu sans").resolve(setOf("DejaVu Sans")).family)
+        assertEquals("DejaVu Sans", FontStack.parse(listOf("dejavu sans")).resolve(setOf("DejaVu Sans")).family)
     }
 
     @Test
     fun `falls back to the JVM sans serif font when nothing is installed`() {
-        val font = FontStack.parse("Missing, Absent").resolve(emptySet())
+        val font = FontStack.parse(listOf("Missing", "Absent")).resolve(emptySet())
 
         assertTrue(font.isFallback)
         assertEquals(java.awt.Font.SANS_SERIF, font.family)
@@ -52,14 +52,14 @@ class FontStackTest {
 
     @Test
     fun `css starts with the resolved family, followed by the rest of the stack and a generic family`() {
-        val font = FontStack.parse("Missing, Verdana, Arial, sans-serif").resolve(setOf("Arial", "Verdana"))
+        val font = FontStack.parse(listOf("Missing", "Verdana", "Arial", "sans-serif")).resolve(setOf("Arial", "Verdana"))
 
         assertEquals("'Verdana', 'Missing', 'Arial', sans-serif", font.cssValue())
     }
 
     @Test
     fun `the rendered svg asks first for the font the text was measured with`() {
-        val font = FontStack.parse("Missing, Verdana, Arial").resolve(setOf("Arial", "Verdana"))
+        val font = FontStack.parse(listOf("Missing", "Verdana", "Arial")).resolve(setOf("Arial", "Verdana"))
 
         val svg = SvgRenderer(font).render(DiagramLayout(emptyList(), emptyList(), 10.0, 10.0))
 

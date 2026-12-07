@@ -1,9 +1,8 @@
 package com.zepben.profilemanager.commands
 
 import com.github.ajalt.clikt.core.CliktCommand
+import com.github.ajalt.clikt.core.UsageError
 import com.github.ajalt.clikt.parameters.arguments.argument
-import com.github.ajalt.clikt.parameters.options.convert
-import com.github.ajalt.clikt.parameters.options.default
 import com.github.ajalt.clikt.parameters.options.flag
 import com.github.ajalt.clikt.parameters.options.multiple
 import com.github.ajalt.clikt.parameters.options.option
@@ -21,16 +20,11 @@ class Generate : CliktCommand() {
     private val profiles by option(help = "Profile to export").multiple(default = listOf("ewb", "TC57CIM"))
     private val deleteOutput by option(help = "Indicates the previous output should be deleted before generating the new profiles").flag("--no-delete-output", default = true)
     private val noLinks by option(help = "Don't link diagram class boxes to their documentation pages").flag()
-    private val fontStack by option(
-        help = "Comma separated font families, most preferred first. The first one installed is used to measure diagram text, " +
-            "and is the first font the rendered SVGs ask for, followed by the rest of the stack."
-    ).convert { value ->
-        try {
-            FontStack.parse(value)
-        } catch (e: IllegalArgumentException) {
-            fail(e.message ?: "Invalid font stack")
-        }
-    }.default(FontStack.parse(FontStack.DEFAULT))
+    private val fonts by option(
+        "--font",
+        help = "Font family to use for diagrams. Can be given multiple times, most preferred first. The first one installed is used to " +
+            "measure diagram text, and is the first font the rendered SVGs ask for, followed by the rest of the stack."
+    ).multiple(default = FontStack.DEFAULT)
 
     private val exportPathOverride: Map<String, String> = mapOf(
         "ewb" to "",
@@ -38,10 +32,15 @@ class Generate : CliktCommand() {
     )
 
     override fun run() {
+        // Resolved first, so a bad font stack is reported before any output is deleted.
+        val font = try {
+            FontStack.parse(fonts).resolve()
+        } catch (e: IllegalArgumentException) {
+            throw UsageError(e.message ?: "Invalid font stack")
+        }
+
         if (deleteOutput)
             outputPath.deleteContents()
-
-        val font = fontStack.resolve()
 
         profiles.forEach {
             println("Generating $it profile...")

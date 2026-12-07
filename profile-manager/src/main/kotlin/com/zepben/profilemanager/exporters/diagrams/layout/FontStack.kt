@@ -39,11 +39,11 @@ class FontStack(val families: List<String>) {
 
     companion object {
 
-        const val DEFAULT = "DejaVu Sans, Verdana, Arial"
+        val DEFAULT = listOf("DejaVu Sans", "Verdana", "Arial")
 
-        /** Parse a comma separated list of families, as in a CSS `font-family` value. Quotes around names are optional. */
-        fun parse(value: String): FontStack =
-            FontStack(value.split(',').map { it.trim().trim('\'', '"').trim() }.filter { it.isNotEmpty() })
+        /** Parse a list of families, most preferred first. Whitespace and quotes around names are ignored, as are empty names. */
+        fun parse(values: List<String>): FontStack =
+            FontStack(values.map { it.trim().trim('\'', '"').trim() }.filter { it.isNotEmpty() })
 
         fun systemFontFamilies(): Set<String> {
             // Only fonts are needed, so AWT mustn't try to open a display. This has to be set before AWT is first used.

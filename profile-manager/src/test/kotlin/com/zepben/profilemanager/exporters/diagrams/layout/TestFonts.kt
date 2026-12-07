@@ -14,4 +14,4 @@ package com.zepben.profilemanager.exporters.diagrams.layout
  * Arial is on Windows and macOS, Liberation Sans is its metric compatible stand-in on most Linux distributions, and
  * SansSerif is a logical font every JVM provides, so something always resolves and no fallback warning is raised.
  */
-val testFont: ResolvedFont = FontStack.parse("Arial, Helvetica, Liberation Sans, DejaVu Sans, SansSerif").resolve()
+val testFont: ResolvedFont = FontStack.parse(listOf("Arial", "Helvetica", "Liberation Sans", "DejaVu Sans", "SansSerif")).resolve()
