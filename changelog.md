@@ -4,7 +4,97 @@
 * None.
 
 ### New Features
-* None.
+* Added new classes to the model:
+  * `BaseReading` - Common representation for reading values. Note that a reading value may have multiple qualities,
+    as produced by various systems ('ReadingQuality.source').
+  * `MeterReading` - Set of values obtained from the meter.
+  * `Reading` - Specific value measured by a meter or other asset, or calculated by a system. Each Reading is
+    associated with a specific ReadingType.
+  * `ShuntCompensatorControl` - Control parameters for a shunt compensator.
+  * `BasicIntervalSchedule` - Schedule of values at points in time.
+  * `Bay` - A collection of power system resources (within a given substation) including conducting equipment,
+    protection relays, measurements, and telemetry.
+  * `ConformLoad` - ConformLoad represent loads that follow a daily load change pattern where the pattern can be used
+    to scale the load with a system load.
+  * `ConformLoadGroup` - A group of loads conforming to an allocation pattern.
+  * `ConformLoadSchedule` - A curve of load versus time (X-axis) showing the active power values (Y1-axis) and
+    reactive power (Y2-axis) for each unit of the period covered. This curve represents a typical pattern of load over
+    the time period for a given day type and season.
+  * `DayType` - Group of similar days. For example it could be used to represent weekdays, weekend, or holidays.
+  * `EnergyArea` - Describes an area having energy production or consumption. Specializations are intended to support
+    the load allocation function as typically required in energy management systems or planning studies to allocate
+    hypothesized load levels to individual load points for power flow analysis. Often the energy area can be linked to
+    both measured and forecast load levels.
+  * `EquivalentInjection` - This class represents equivalent injections (generation or load). Voltage regulation is
+    allowed only at the point of connection.
+  * `ExternalNetworkInjection` - This class represents external network and it is used for IEC 60909 calculations.
+  * `GeneratingUnit` - A single or set of synchronous machines for converting mechanical power into
+    alternating-current power. For example, individual machines within a set may be defined for scheduling purposes
+    while a single control signal is derived for the set. In this case there would be a GeneratingUnit for each member
+    of the set and an additional GeneratingUnit corresponding to the set.
+  * `HydroGeneratingUnit` - A generating unit whose prime mover is a hydraulic turbine (e.g., Francis, Pelton,
+    Kaplan).
+  * `HydroPowerPlant` - A hydro power station which can generate or pump. When generating, the generator turbines
+    receive water from an upper reservoir. When pumping, the pumps receive their water from a lower reservoir.
+  * `HydroPump` - A synchronous motor-driven pump, typically associated with a pumped storage plant.
+  * `LoadArea` - The class is the root or first level in a hierarchical structure for grouping of loads for the
+    purpose of load flow load scaling.
+  * `LoadGroup` - The class is the third level in a hierarchical structure for grouping of loads for the purpose of
+    load flow load scaling.
+  * `NonConformLoad` - NonConformLoad represent loads that do not follow a daily load change pattern and changes are
+    not correlated with the daily load change pattern.
+  * `NonConformLoadGroup` - Loads that do not follow a daily and seasonal load variation pattern.
+  * `NonConformLoadSchedule` - An active power (Y1-axis) and reactive power (Y2-axis) schedule (curves) versus time
+    (X-axis) for non-conforming loads, e.g. large industrial load or power station service (where modeled).
+  * `NonlinearShuntCompensator` - A non linear shunt compensator has bank or section admittance values that differs.
+  * `PSRType` - Classifying instances of the same class, e.g. overhead and underground ACLineSegments. This
+    classification mechanism is intended to provide flexibility outside the scope of this standard, i.e. provide
+    customisation that is non standard.
+  * `RegularIntervalSchedule` - The schedule has time points where the time between them is constant.
+  * `RegularTimePoint` - Time point for a schedule where the time between the consecutive points is constant.
+  * `RegulationSchedule` - A pre-established pattern over time for a controlled variable, e.g. busbar voltage.
+  * `Season` - A specified time period of the year.
+  * `SeasonDayTypeSchedule` - A time schedule covering a 24 hour period, with curve data for a specific type of season
+    and day.
+  * `Sectionaliser` - Automatic switch that will lock open to isolate a faulted section. It may, or may not, have load
+    breaking capability. Its primary purpose is to provide fault sectionalising at locations where the fault current
+    is either too high, or too low, for proper coordination of fuses.
+  * `SolarGeneratingUnit` - A solar thermal generating unit.
+  * `StationSupply` - Station supply with load derived from the station output.
+  * `SubLoadArea` - The class is the second level in a hierarchical structure for grouping of loads for the purpose of
+    load flow load scaling.
+  * `SurgeArrester` - Shunt device, installed on the network, usually in the proximity of electrical equipment in
+    order to protect the said equipment against transient voltage transients caused by lightning or switching
+    activity.
+  * `ThermalGeneratingUnit` - A generating unit whose prime mover could be a steam turbine, combustion turbine, or
+    diesel engine.
+  * `TopologicalNode` - For a detailed substation model a topological node is a set of connectivity nodes that, in the
+    current network state, are connected together through any type of closed switches, including jumpers. Topological
+    nodes change as the current network state changes (i.e., switches, breakers, etc. change state). For a planning
+    model, switch statuses are not used to form topological nodes. Instead they are manually created or deleted in a
+    model builder tool. Topological nodes maintained this way are also called "busses".
+  * `VoltageLevel` - A collection of equipment at one common system voltage forming a switchgear. The equipment
+    typically consist of breakers, busbars, instrumentation, control, regulation and protection devices as well as
+    assemblies of all these.
+  * `WaveTrap` - Line traps are devices that impede high frequency power line carrier signals yet present a negligible
+    impedance at the main power frequency.
+  * `WindGeneratingUnit` - A wind driven generating unit. May be used to represent a single turbine or an aggregation.
+
+* Added new relationships to existing classes:
+  * `Meter.MeterReadings` -> `MeterReading` (0..*) - All meter readings obtained from this meter.
+  * `UsagePoint.MeterReadings` -> `MeterReading` (0..*) - All meter readings obtained from this usage point.
+  * `ConnectivityNode.TopologicalNode` -> `TopologicalNode` (0..1) - The topological node to which this connectivity
+    node is assigned. May depend on the current state of switches in the network.
+  * `ConnectivityNode.ConnectivityNodeContainer` -> `ConnectivityNodeContainer` (1) - Container of this connectivity
+    node.
+  * `ConnectivityNodeContainer.TopologicalNodes` -> `TopologicalNode` (0..*) - The topological nodes which belong to
+    this connectivity node container.
+  * `ConnectivityNodeContainer.ConnectivityNodes` -> `ConnectivityNode` (0..*) - Connectivity nodes which belong to
+    this connectivity node container.
+  * `Terminal.TopologicalNode` -> `TopologicalNode` (0..1) - The topological node associated with the terminal. This
+    can be used as an alternative to the connectivity node path to topological node, thus making it unnecessary to
+    model connectivity nodes in some cases. Note that if connectivity nodes are in the model, this association would
+    probably not be used as an input specification.
 
 ### Enhancements
 * The profile manager will now make minor spelling and formatting fixes on an imported CIM model.
