@@ -11,6 +11,7 @@
 
 ### Fixes
 * Generated MDX pages for diagrams will now have their titles in double-quotes.
+* Generated UML diagrams will now have consistent handling of fonts, preferring the best font available at time of generation. The font stack can be configured using the `--font-stack` option of the `generate` command, and defaults to `DejaVu Sans, Verdana, Arial`.
 
 ### Notes
 * Updated `cim100` yaml spec from:
