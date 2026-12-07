@@ -28,9 +28,10 @@ import kotlin.math.ceil
  * each linked class box carries its page's site relative path in [HREF_ATTRIBUTE], and the page showing the diagram
  * wraps those boxes in Docusaurus links (see [diagramPageMdx]).
  *
+ * @param font The font the text was measured with, which the SVG asks for first, ahead of the rest of its stack.
  * @param links Whether to mark class boxes with the page to link them to.
  */
-class SvgRenderer(private val fontFamily: String, private val links: Boolean = true) {
+class SvgRenderer(private val font: ResolvedFont, private val links: Boolean = true) {
 
     fun render(layout: DiagramLayout, title: String? = null): String {
         val width = ceil(layout.width)
@@ -81,7 +82,7 @@ class SvgRenderer(private val fontFamily: String, private val links: Boolean = t
         appendLine("      .$ROOT_CLASS {")
         PALETTE.forEach { (name, value) -> appendLine("        --uml-$name: var(${value.themeVariable}, ${value.fallback});") }
         appendLine("      }")
-        appendLine("      .$ROOT_CLASS text { font-family: ${cssFontFamily()}; fill: var(--uml-text); }")
+        appendLine("      .$ROOT_CLASS text { font-family: ${font.cssValue()}; fill: var(--uml-text); }")
         appendLine("      .$ROOT_CLASS .box { fill: var(--uml-box); stroke: var(--uml-border); stroke-width: 1; }")
         appendLine("      .$ROOT_CLASS .header { fill: var(--uml-header); }")
         appendLine("      .$ROOT_CLASS .zbex .header { fill: var(--uml-zbex-header); }")
@@ -202,11 +203,6 @@ class SvgRenderer(private val fontFamily: String, private val links: Boolean = t
         return "M${svgNumber(x)},${svgNumber(y + h)} V${svgNumber(y + r)} Q${svgNumber(x)},${svgNumber(y)} ${svgNumber(x + r)},${svgNumber(y)} " +
             "H${svgNumber(x + w - r)} Q${svgNumber(x + w)},${svgNumber(y)} ${svgNumber(x + w)},${svgNumber(y + r)} V${svgNumber(y + h)} Z"
     }
-
-    private fun cssFontFamily(): String =
-        listOf(fontFamily, "DejaVu Sans", "Verdana", "Arial")
-            .distinct()
-            .joinToString(", ") { "'${it.replace("'", "")}'" } + ", sans-serif"
 
     /** The baseline that vertically centres text of [fontSize] in a line of [lineHeight] starting at [top]. */
     private fun baseline(top: Double, lineHeight: Double, fontSize: Float) = top + lineHeight / 2 + fontSize * 0.35

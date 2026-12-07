@@ -9,6 +9,7 @@
 package com.zepben.profilemanager.exporters.diagrams
 
 import com.zepben.profilemanager.exporters.ClassIndex
+import com.zepben.profilemanager.exporters.diagrams.layout.testFont
 import com.zepben.profilemanager.exporters.diagrams.model.DiagramFile
 import com.zepben.profilemanager.exporters.diagrams.render.SvgRenderer
 import com.zepben.profilemanager.models.Class
@@ -44,7 +45,7 @@ class DiagramExporterTest {
 
     private fun export(yaml: String, links: Boolean = true): Map<String, List<DiagramPage>> {
         temp.resolve(DiagramFile.FILE_NAME).writeText(yaml.trimIndent())
-        return DiagramExporter(classes, "ewb", "", links, "DejaVu Sans", warn = { warnings += it }).export(temp, temp.resolve("out"))
+        return DiagramExporter(classes, "ewb", "", links, testFont, warn = { warnings += it }).export(temp, temp.resolve("out"))
     }
 
     @Test

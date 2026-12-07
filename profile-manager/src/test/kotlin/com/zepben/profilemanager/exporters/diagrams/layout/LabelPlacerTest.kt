@@ -54,7 +54,7 @@ class LabelPlacerTest {
         assertEquals(5.0, 50.0 - (l.x + l.width), 1e-9)
         assertEquals(true, l.alignEnd, "Left hand labels are right aligned, so the text ends next to the line")
 
-        val svg = SvgRenderer("DejaVu Sans").render(layout(edge.copy(labels = aligned)))
+        val svg = SvgRenderer(testFont).render(layout(edge.copy(labels = aligned)))
         assertTrue(svg.contains("""x="${(l.x + l.width).toInt()}" """) && svg.contains("text-anchor=\"end\">${l.text}"), svg)
     }
 

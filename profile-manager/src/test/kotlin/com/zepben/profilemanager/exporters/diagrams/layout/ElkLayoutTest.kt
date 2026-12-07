@@ -25,7 +25,7 @@ import kotlin.test.assertTrue
 
 class ElkLayoutTest {
 
-    private val sizer = BoxSizer(TextMeasurer("DejaVu Sans"))
+    private val sizer = BoxSizer(TextMeasurer(testFont))
 
     private val switch = Class(name = "Switch")
     private val leaves = listOf("Jumper", "Disconnector", "Fuse").map { Class(name = it, ancestors = mutableListOf("Switch")) }
@@ -138,7 +138,7 @@ class ElkLayoutTest {
         val a = sizer.size(plain)
         val b = sizer.size(withParent)
         assertTrue(b.height > a.height, "Extra line for the superclass name")
-        assertTrue(b.width >= TextMeasurer("DejaVu Sans").width("AVeryLongSuperclassNameIndeed", STEREOTYPE_FONT_SIZE, italic = true))
+        assertTrue(b.width >= TextMeasurer(testFont).width("AVeryLongSuperclassNameIndeed", STEREOTYPE_FONT_SIZE, italic = true))
     }
 
 }
