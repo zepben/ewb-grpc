@@ -11,6 +11,7 @@ package com.zepben.profilemanager.exporters.diagrams
 import com.zepben.profilemanager.exporters.ClassIndex
 import com.zepben.profilemanager.exporters.diagrams.layout.BestLayout
 import com.zepben.profilemanager.exporters.diagrams.layout.BoxSizer
+import com.zepben.profilemanager.exporters.diagrams.layout.ResolvedFont
 import com.zepben.profilemanager.exporters.diagrams.layout.TextMeasurer
 import com.zepben.profilemanager.exporters.diagrams.model.DiagramDefinition
 import com.zepben.profilemanager.exporters.diagrams.model.DiagramFile
@@ -50,28 +51,27 @@ internal data class GeneratedDiagram(val definition: DiagramDefinition, val clas
  * @param profile The profile name, the first folder of each diagram's path.
  * @param exportPath The profile's folder within the output, which is also the start of its page URLs.
  * @param links Whether to link each class box to its documentation page.
- * @param fontFamily The font to measure and render text with.
+ * @param font The font to measure text with, which is also the first font the rendered SVGs ask for.
  */
 class DiagramExporter(
     private val classes: ClassIndex,
     private val profile: String,
     private val exportPath: String,
     links: Boolean,
-    private val fontFamily: String,
+    private val font: ResolvedFont,
     private val warn: (String) -> Unit = ::printWarning,
 ) {
 
     private val builder = DiagramModelBuilder(classes)
 
-    // Lazy, so profiles without diagrams don't measure fonts or warn about them.
+    // Lazy, so profiles without diagrams don't warn about fonts.
     private val layout by lazy {
-        val measurer = TextMeasurer(fontFamily)
-        if (measurer.isFallback)
-            warn("font '$fontFamily' is not installed, measuring text with '${measurer.family}' instead. Boxes may not fit their text.")
-        BestLayout(BoxSizer(measurer), warn = warn)
+        if (font.isFallback)
+            warn("none of the fonts [${font.stack.joinToString(", ")}] are installed, measuring text with '${font.family}' instead. Boxes may not fit their text.")
+        BestLayout(BoxSizer(TextMeasurer(font)), warn = warn)
     }
 
-    private val renderer = SvgRenderer(fontFamily, links)
+    private val renderer = SvgRenderer(font, links)
 
     /**
      * Draw every diagram in the profile's definitions file (the [DiagramFile.FILE_NAME] in its input folder

@@ -9,28 +9,17 @@
 package com.zepben.profilemanager.exporters.diagrams.layout
 
 import java.awt.Font
-import java.awt.GraphicsEnvironment
 import java.awt.font.FontRenderContext
 
 /**
  * Measures text using AWT font metrics so boxes can be sized to fit their contents. At a font size of N, widths are
  * returned in the same units as an SVG `font-size` of N, so the measurements can be used directly as SVG coordinates.
  *
- * @param requestedFamily The font family to measure with (and that the SVG asks for). Falls back to the JVM's logical
- *   sans-serif font if it isn't installed.
+ * @param font The font to measure with, which the SVG renderer should be given too so it asks for the same font first.
  */
-class TextMeasurer(requestedFamily: String) {
+class TextMeasurer(private val font: ResolvedFont) {
 
-    val family: String
-    val isFallback: Boolean
-
-    init {
-        // Only fonts are needed, so AWT mustn't try to open a display. This has to be set before AWT is first used.
-        System.setProperty("java.awt.headless", "true")
-        val available = GraphicsEnvironment.getLocalGraphicsEnvironment().availableFontFamilyNames.toSet()
-        isFallback = requestedFamily !in available
-        family = if (isFallback) Font.SANS_SERIF else requestedFamily
-    }
+    private val family: String get() = font.family
 
     private val frc = FontRenderContext(null, true, true)
     private val fonts = mutableMapOf<Pair<Int, Float>, Font>()

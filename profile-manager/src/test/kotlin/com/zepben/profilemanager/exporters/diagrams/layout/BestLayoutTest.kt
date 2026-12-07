@@ -19,7 +19,7 @@ import kotlin.test.assertEquals
 
 class BestLayoutTest {
 
-    private val sizer = BoxSizer(TextMeasurer("DejaVu Sans"))
+    private val sizer = BoxSizer(TextMeasurer(testFont))
 
     private val switch = Class(name = "Switch")
     private val leaves = listOf("Jumper", "Disconnector", "Fuse").map { Class(name = it, ancestors = mutableListOf("Switch")) }
