@@ -118,7 +118,7 @@ jobs:
         working-directory: cim-ple
         run: |
           mkdir -p /pipcache
-          pip install --cache-dir /pipcache -e . pytest
+          pip install --cache-dir /pipcache -e ".[test]"
           python -m pytest
 
   profile-manager-tests:
