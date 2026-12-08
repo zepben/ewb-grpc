@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from textual.widgets import Tree
 
+from cim_ple.spec_diff import ADDED, ClassDiff, FieldChange, SpecDiff
 from cim_ple.UI.cim_browser import CimBrowser
 
 SPEC_DIRECTORY = Path(__file__).resolve().parents[2] / "spec"
@@ -39,8 +41,12 @@ class ContextFooterTests(unittest.IsolatedAsyncioTestCase):
             await settle(pilot)
             self.assertIn("compare", footer_text(app))  # commit prompt keys
 
-            await pilot.press("enter")  # empty input defaults to main, opens the diff panel
-            await settle(pilot)
+            # Stub the diff so the panel opens regardless of the repository's Git state.
+            spec_diff = SpecDiff("main", "HEAD", [ClassDiff("Terminal", [FieldChange(ADDED, "phases", "PhaseCode")])])
+            with patch("cim_ple.UI.cim_browser.diff_spec_commits", return_value=spec_diff) as diff_spec_commits:
+                await pilot.press("enter")  # empty input defaults to main, opens the diff panel
+                await settle(pilot)
+            diff_spec_commits.assert_called_once_with(SPEC_DIRECTORY.parent, "main")
             self.assertIn("close panel", footer_text(app))
 
             await pilot.press("q")
