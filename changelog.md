@@ -8,10 +8,12 @@
 
 ### Enhancements
 * The profile manager will now make minor spelling and formatting fixes on an imported CIM model.
+* Spec/(tests|schemas)/ added, with validation and linting for the yaml based cim spec files.
 
 ### Fixes
 * Generated MDX pages for diagrams will now have their titles in double-quotes.
 * Generated UML diagrams will now have consistent handling of fonts, preferring the best font available at time of generation. The font stack can be configured by passing the `--font` option of the `generate` command multiple times, most preferred first, and defaults to `DejaVu Sans`, `Verdana`, `Arial`.
+* Added missing descriptions, fixed file names containing spaces, and references that dont resolve.
 
 ### Notes
 * Updated `cim100` yaml spec from:
