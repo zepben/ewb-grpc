@@ -1,7 +1,11 @@
 name: TopologicalNode
-description: |-
-  For a detailed substation model a topological node is a set of connectivity nodes that, in the current network state, are connected together through any type of closed switches, including  jumpers. Topological nodes change as the current network state changes (i.e., switches, breakers, etc. change state).
-  For a planning model, switch statuses are not used to form topological nodes. Instead they are manually created or deleted in a model builder tool. Topological nodes maintained this way are also called "busses".
+description: >-
+  For a detailed substation model a topological node is a set of connectivity nodes that, in the current network
+  state, are connected together through any type of closed switches, including  jumpers. Topological nodes change as
+  the current network state changes (i.e., switches, breakers, etc. change state).
+
+  For a planning model, switch statuses are not used to form topological nodes. Instead they are manually created or
+  deleted in a model builder tool. Topological nodes maintained this way are also called "busses".
 ancestors:
   - IdentifiedObject
 associations:
@@ -39,11 +43,11 @@ associations:
     sourceName: TopologicalNode
     sourceDescription:
       The topological node associated with the terminal.   This can be used as an alternative to the connectivity
-      node path to topological node, thus making it unnecessary to model connectivity nodes in some cases.   Note that the if
-      connectivity nodes are in the model, this association would probably not be used as an input specification.
+      node path to topological node, thus making it unnecessary to model connectivity nodes in some cases.   Note that
+      the if connectivity nodes are in the model, this association would probably not be used as an input specification.
     targetCardinality: 0..*
     targetName: Terminals
     targetDescription:
       The terminals associated with the topological node.   This can be used as an alternative to the connectivity
-      node path to terminal, thus making it unnecessary to model connectivity nodes in some cases.   Note that if connectivity
-      nodes are in the model, this association would probably not be used as an input specification.
+      node path to terminal, thus making it unnecessary to model connectivity nodes in some cases.   Note that if
+      connectivity nodes are in the model, this association would probably not be used as an input specification.
