@@ -1,0 +1,17 @@
+name: BaseReading
+description: >-
+  Common representation for reading values. Note that a reading value may have multiple qualities, as produced
+  by various systems ('ReadingQuality.source').
+attributes:
+  - name: reportedDateTime
+    type: DateTime
+    description: >-
+      (used only when there are detailed auditing requirements) Date and time at which the reading was first delivered
+      to the metering system.
+  - name: value
+    type: String
+    description: Value of this reading.
+ancestors:
+  - MeasurementValue
+descendants:
+  - Reading

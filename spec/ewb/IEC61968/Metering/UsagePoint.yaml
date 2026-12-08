@@ -6,7 +6,7 @@ attributes:
   - name: approvedInverterCapacity
     type: Integer
     nullable: true
-    description: \[ZBEX\] The approved inverter capacity at this UsagePoint in volt-amperes.
+    description: '[ZBEX] The approved inverter capacity at this UsagePoint in volt-amperes.'
   - name: connectionCategory
     type: String
     nullable: true
@@ -35,7 +35,7 @@ associations:
     target: ContactDetails
     targetCardinality: 0..*
     targetName: contacts
-    targetDescription: \[ZBEX\] All contact details for this UsagePoint.
+    targetDescription: '[ZBEX] All contact details for this UsagePoint.'
   - source: UsagePoint
     target: EndDevice
     sourceCardinality: 0..*
@@ -57,3 +57,8 @@ associations:
     targetCardinality: 0..1
     targetName: usagePointLocation
     targetDescription: Location of this usage point.
+  - source: UsagePoint
+    target: MeterReading
+    targetCardinality: 0..*
+    targetName: MeterReadings
+    targetDescription: All meter readings obtained from this usage point.

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/zepben/ewb-grpc/spec/schemas/diagrams.schema.json",
+  "title": "Spec diagrams",
+  "description": "The __diagrams.yml of a spec tree.",
+  "type": "object",
+  "required": ["diagrams"],
+  "additionalProperties": false,
+  "properties": {
+    "diagrams": { "type": "array", "items": { "$ref": "#/$defs/diagram" } }
+  },
+  "$defs": {
+    "show": { "enum": ["both", "inheritance", "relationships"] },
+    "diagram": {
+      "type": "object",
+      "required": ["path", "classes"],
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string", "description": "Diagram path, relative to the spec tree." },
+        "name": { "type": "string", "description": "Display name, when it differs from the path." },
+        "show": { "$ref": "#/$defs/show" },
+        "classes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "oneOf": [
+              { "type": "string" },
+              {
+                "type": "object",
+                "required": ["name"],
+                "additionalProperties": false,
+                "properties": {
+                  "name": { "type": "string" },
+                  "show": { "$ref": "#/$defs/show" }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

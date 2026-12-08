@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/zepben/ewb-grpc/spec/schemas/class.schema.json",
+  "title": "Spec class or enum",
+  "description": "A class or enum in the model specification. The file name must match the name.",
+  "type": "object",
+  "required": ["name"],
+  "additionalProperties": false,
+  "properties": {
+    "name": { "type": "string" },
+    "type": { "const": "enum" },
+    "description": { "type": "string" },
+    "attributes": { "type": "array", "items": { "$ref": "#/$defs/attribute" } },
+    "ancestors": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "descendants": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "associations": { "type": "array", "items": { "$ref": "#/$defs/association" } }
+  },
+  "if": { "required": ["type"] },
+  "then": {
+    "properties": { "attributes": { "items": { "properties": { "type": { "const": "enum" } } } } }
+  },
+  "else": {
+    "properties": { "attributes": { "items": { "properties": { "type": { "not": { "const": "enum" } } } } } }
+  },
+  "$defs": {
+    "attribute": {
+      "type": "object",
+      "required": ["name", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "nullable": { "type": "boolean" },
+        "description": { "type": "string" }
+      }
+    },
+    "association": {
+      "type": "object",
+      "required": ["source", "target", "targetCardinality"],
+      "additionalProperties": false,
+      "properties": {
+        "source": { "type": "string" },
+        "target": { "type": "string" },
+        "sourceCardinality": { "$ref": "#/$defs/cardinality" },
+        "sourceName": { "type": "string" },
+        "sourceDescription": { "type": "string" },
+        "targetCardinality": { "$ref": "#/$defs/cardinality" },
+        "targetName": { "type": "string" },
+        "targetDescription": { "type": "string" }
+      }
+    },
+    "cardinality": {
+      "type": "string",
+      "pattern": "^[0-9]+(\\.\\.([0-9]+|\\*))?$",
+      "examples": ["0..1", "1", "0..*", "1..*"]
+    }
+  }
+}
