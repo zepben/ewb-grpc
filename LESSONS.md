@@ -95,6 +95,10 @@ done this before) - you then probably want to edit the `python`, `java`, `dart`,
 ### proto files ###
 
   If you are adding any folders, they should be named in lowercase.
+
+  - The CIM protos can be generated from the spec. After editing the spec, run
+    `dobby proto sync` (see `code-gen/README.md`) rather than writing the proto by hand, then
+    `protolock commit`. CI runs `dobby proto check`, which fails if the spec and protos differ.
  
   - Optionals:
     - `oneof`: Expected to be one of `n` options:

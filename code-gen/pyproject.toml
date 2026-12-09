@@ -28,6 +28,17 @@ classifiers=[
     "Operating System :: OS Independent"
 ]
 
+[project.optional-dependencies]
+test = [
+    "pytest",
+]
+
+[project.scripts]
+dobby = "zepben.codegen.cli:main"
+
 [project.urls]
 
 GitHub = "https://github.com/zepben/ewb-grpc"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

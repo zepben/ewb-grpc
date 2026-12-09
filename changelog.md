@@ -4,7 +4,9 @@
 * None.
 
 ### New Features
-* None.
+* Dobby (`code-gen/`) can now generate the CIM proto definitions from the yaml spec. `dobby proto sync` adds new
+  classes, fields, enum values and aggregate entries (e.g. `NetworkIdentifiable`) to `proto/`, numbering new fields from
+  the highest existing number. `dobby proto check` reports any difference between the spec and the protos, and runs in CI.
 
 ### Enhancements
 * The profile manager will now make minor spelling and formatting fixes on an imported CIM model.

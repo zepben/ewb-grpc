@@ -121,6 +121,34 @@ jobs:
           pip install --cache-dir /pipcache -e ".[test]"
           python -m pytest
 
+  code-gen:
+    container: python:3.12
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache python deps
+        uses: actions/cache@v4
+        with:
+          path: /pipcache
+          key: pip-code-gen
+
+      # Used by the tests to compile the protos they generate.
+      - name: Install protoc
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends protobuf-compiler
+
+      - name: Test code-gen
+        working-directory: code-gen
+        run: |
+          mkdir -p /pipcache
+          pip install --cache-dir /pipcache -e ".[test]"
+          python -m pytest -q -p no:cacheprovider
+
+      - name: Check the protos match the spec
+        run: dobby proto check
+
   profile-manager-tests:
     runs-on: ubuntu-latest
     steps:

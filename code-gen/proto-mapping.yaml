@@ -1,0 +1,132 @@
+# Hand maintained mapping between spec/ewb and proto/, used by `dobby proto check` and `dobby proto sync`.
+#
+# Only list things here that differ from the naming conventions dobby uses. Accepted differences that aren't renames
+# (members that aren't serialised, proto only fields, type mismatches) live in proto-baseline.yaml instead.
+
+# Spec class name -> proto message or enum name.
+classNames:
+  ACDCTerminal: AcDcTerminal
+  IOPoint: IoPoint
+
+# Spec class -> spec member -> proto name, for members whose proto name doesn't follow the convention:
+#   - attributes keep their spec name, wrapped in a `oneof <name> { <name>Null; <name>Set }` when nullable.
+#   - associations to IdentifiedObjects are mRID references, `<singular name>MRID` or `<singular name>MRIDs`.
+#   - associations to anything else embed the message, using the association name.
+#   - enum values are `<ENUM_NAME>_<VALUE_NAME>` in upper snake case.
+#   - `<base>` is the field embedding the base class, named as the base is named by other messages.
+members:
+  Curve:
+    curveDatas: curveData
+  CurveData:
+    xvalue: xValue
+    y1value: y1Value
+    y2value: y2Value
+    y3value: y3Value
+  ChangeSet:
+    changeSetMember: changeSetMemberMRIDs
+    nmProjectStage: networkModelProjectStageMRID
+  ChangeSetMember:
+    changeset: changeSetMRID
+  Diagram:
+    orientation: orientationKind
+  DiagramObject:
+    style: diagramObjectStyle
+  EndDevice:
+    location: serviceLocationMRID
+  EnergyConsumer:
+    pfixed: pFixed
+    qfixed: qFixed
+    phases: energyConsumerPhasesMRIDs
+  EnergyConsumerPhase:
+    pfixed: pFixed
+    qfixed: qFixed
+  EnergySource:
+    phases: energySourcePhasesMRIDs
+  Equipment:
+    containers: equipmentContainerMRIDs
+    currentContainers: currentContainerMRIDs
+  Feeder:
+    currentlyEnergizedLvFeeders: currentlyEnergizedLvFeedersMRIDs
+  Location:
+    points: positionPoints
+  Loop:
+    energizingSubstations: normalEnergizingSubstationMRIDs
+  NetworkModelProjectStage:
+    networkModelProjectStage: changeSetMRID
+  PowerDirectionKind:
+    UNKNOWN_DIRECTION: POWER_DIRECTION_KIND_UNKNOWN
+  PowerElectronicsConnection:
+    phases: powerElectronicsConnectionPhaseMRIDs
+    units: powerElectronicsUnitMRIDs
+  PowerTransformer:
+    ends: powerTransformerEndMRIDs
+  RegulatingControlModeKind:
+    UNKNOWN_CONTROL_MODE: REGULATING_CONTROL_MODE_KIND_UNKNOWN
+  StaticVarCompensator:
+    sVCControlMode: svcControlMode
+  Substation:
+    energizedLoops: normalEnergizedLoopMRIDs
+    feeders: normalEnergizedFeederMRIDs
+  TransformerCoolingType:
+    UNKNOWN_COOLING_TYPE: TRANSFORMER_COOLING_TYPE_UNKNOWN
+  TransformerEnd:
+    rground: rGround
+    xground: xGround
+  TransformerEndInfo:
+    energisedEndNoLoadTests: energisedEndNoLoadTestsMRID
+    energisedEndOpenCircuitTests: energisedEndOpenCircuitTestsMRID
+    energisedEndShortCircuitTests: energisedEndShortCircuitTestsMRID
+    groundedEndShortCircuitTests: groundedEndShortCircuitTestsMRID
+    openEndOpenCircuitTests: openEndOpenCircuitTestsMRID
+  UnitSymbol:
+    H: UNIT_SYMBOL_HENRYS
+    h: UNIT_SYMBOL_HOURS
+    M: UNIT_SYMBOL_MILES_NAUTICAL
+    m: UNIT_SYMBOL_METRES
+    S: UNIT_SYMBOL_SIEMENS
+    s: UNIT_SYMBOL_SECONDS
+  VectorGroup:
+    # Both are described as a Scott-T transformer, the spec name looks like a typo.
+    TTN1: VECTOR_GROUP_TTN11
+  WindingConnection:
+    UNKNOWN_WINDING: WINDING_CONNECTION_UNKNOWN
+
+# Messages with a oneof that has an entry for each class of a kind. Members are the concrete (no subclasses)
+# descendants of `roots` (default IdentifiedObject) in `packages`, plus any listed in `classes`. The `default`
+# aggregate takes concrete descendants from every package not listed by another aggregate. Files are relative to
+# proto/zepben/protobuf.
+aggregates:
+  - file: nc/nc-data.proto
+    message: NetworkIdentifiable
+    oneof: identifiable
+    default: true
+  - file: cc/cc-data.proto
+    message: CustomerIdentifiable
+    oneof: identifiable
+    packages:
+      - IEC61968/Customers
+    classes:
+      - Organisation
+  - file: dc/dc-data.proto
+    message: DiagramIdentifiable
+    oneof: identifiable
+    packages:
+      - IEC61970/Base/DiagramLayout
+  - file: vc/vc-data.proto
+    message: VariantObject
+    oneof: object
+    roots:
+      - IdentifiedObject
+      - DataSet
+      - ChangeSetMember
+    packages:
+      - Extensions/IEC61970/InfPart303/NetworkModelProjects
+      - IEC61970/InfIEC61970/InfPart303/NetworkModelProjects
+      - IEC61970/InfIEC61970/Part303/GenericDataSet
+  - file: vc/vc-data-change-set-members.proto
+    message: VariantChangeSetMember
+    oneof: changeSetMember
+    roots:
+      - ChangeSetMember
+    packages:
+      - IEC61970/InfIEC61970/Part303/GenericDataSet
