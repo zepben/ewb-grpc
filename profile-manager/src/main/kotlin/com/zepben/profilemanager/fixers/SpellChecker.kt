@@ -58,6 +58,8 @@ object SpellChecker : Fixer {
         "occured" to "occurred",
         "swiching" to "switching",
         "swtiching" to "switching",
+        "associaiton" to "association",
+        "specifed" to "specified",
     ).associate { (misspelt, corrected) ->
         Regex("\\b${Regex.escape(misspelt)}\\b") to corrected
     }
