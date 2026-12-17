@@ -1,4 +1,7 @@
 name: LvFeeder
+since: 0.22.0
+services:
+  - Network
 description: >-
   \[ZBEX\] A branch of LV network starting at a distribution substation and continuing until the end of the LV network.
 ancestors:
@@ -14,6 +17,7 @@ associations:
     targetDescription: \[ZBEX\] Contained equipment using the current state of the network.
   - source: LvFeeder
     target: Feeder
+    since: 0.33.0
     sourceCardinality: 0..*
     sourceName: currentlyEnergizedLvFeeders
     sourceDescription: \[ZBEX\] The LV feeders that are currently energized by the feeder.
@@ -30,6 +34,7 @@ associations:
     targetDescription: \[ZBEX\] The HV/MV feeders that energize this LV feeder.
   - source: LvFeeder
     target: LvSubstation
+    since: 1.2.0
     sourceCardinality: 0..*
     sourceName: normalEnergizedLvFeeders
     sourceDescription: \[ZBEX\] The LV feeders that are normally energized by the LvSubstation.

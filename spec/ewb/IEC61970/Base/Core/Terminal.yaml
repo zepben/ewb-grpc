@@ -1,9 +1,13 @@
 name: Terminal
+since: 0.1.0
+services:
+  - Network
 description: >-
   An AC electrical connection point to a piece of conducting equipment. Terminals are connected at physical connection
   points called connectivity nodes.
 attributes:
   - name: currentFeederDirection
+    since: 0.19.0
     type: FeederDirection
     nullable: false
     description: Stores the direction of the feeder head relative to this terminal in the current state of the network.
@@ -12,6 +16,7 @@ attributes:
     nullable: false
     description: Represents the current network phasing condition. Mirrors the exported Terminal.currentPhases values.
   - name: normalFeederDirection
+    since: 0.19.0
     type: FeederDirection
     nullable: false
     description: Stores the direction of the feeder head relative to this terminal in the normal state of the network.

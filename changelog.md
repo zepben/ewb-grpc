@@ -9,6 +9,7 @@
 ### Enhancements
 * The profile manager will now make minor spelling and formatting fixes on an imported CIM model.
 * Spec/(tests|schemas)/ added, with validation and linting for the yaml based cim spec files.
+* The EWB profile YAML spec files has been uplifted to include the gRPC library version it was introduced in, and the SDK service an item is used by.
 
 ### Fixes
 * Generated MDX pages for diagrams will now have their titles in double-quotes.

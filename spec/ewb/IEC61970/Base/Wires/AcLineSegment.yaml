@@ -1,4 +1,7 @@
 name: AcLineSegment
+since: 0.1.0
+services:
+  - Network
 description: >-
   A wire or combination of wires, with consistent electrical characteristics, building a single electrical system, used
   to carry alternating current between points in the power system.
@@ -15,6 +18,7 @@ ancestors:
 associations:
   - source: AcLineSegment
     target: Clamp
+    since: 0.34.0
     sourceCardinality: 0..1
     sourceName: acLineSegment
     sourceDescription: The line segment to which the clamp is connected.
@@ -23,6 +27,7 @@ associations:
     targetDescription: The clamps connected to the line segment.
   - source: AcLineSegment
     target: Cut
+    since: 0.34.0
     sourceCardinality: 0..1
     sourceName: acLineSegment
     sourceDescription: The line segment to which the cut is applied.
@@ -36,6 +41,7 @@ associations:
     targetDescription: Per-length impedance of this line segment.
   - source: AcLineSegment
     target: AcLineSegmentPhase
+    since: 1.2.0
     sourceCardinality: "1"
     sourceName: acLineSegment
     sourceDescription: The line segment to which the phase belongs.

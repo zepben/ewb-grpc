@@ -1,4 +1,5 @@
 name: Sensor
+since: 0.23.0
 description: >-
   This class describe devices that transform a measured quantity into signals that can be presented at displays, used in
   control or be recorded.
@@ -10,6 +11,7 @@ descendants:
 associations:
   - source: Sensor
     target: RelayFunction
+    since: 0.27.0
     targetCardinality: 0..*
     targetName: relayFunctions
     targetDescription: \[ZBEX\] The relay functions influenced by this Sensor.

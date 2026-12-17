@@ -1,4 +1,7 @@
 name: Feeder
+since: 0.1.0
+services:
+  - Network
 description: >-
   A collection of equipment for organizational purposes, used for grouping distribution resources.
 
@@ -8,6 +11,7 @@ ancestors:
 associations:
   - source: Feeder
     target: LvFeeder
+    since: 0.33.0
     sourceCardinality: 0..1
     sourceName: currentEnergizingFeeders
     sourceDescription: The HV/MV feeders that energize the LV feeder in the current state of the network.
@@ -16,6 +20,7 @@ associations:
     targetDescription: \[ZBEX\] The LV feeders that are currently energized by this feeder.
   - source: Feeder
     target: LvSubstation
+    since: 1.2.0
     sourceCardinality: 0..1
     sourceName: currentEnergizingFeeders
     sourceDescription: \[ZBEX\] The HV/MV feeders that energize the LV feeder in the current state of the network.
@@ -24,6 +29,7 @@ associations:
     targetDescription: \[ZBEX\] The current energized LvSubstations of the feeder. Also used for naming purposes.
   - source: Feeder
     target: LvFeeder
+    since: 0.22.0
     sourceCardinality: 0..1
     sourceName: normalEnergizingFeeders
     sourceDescription: The HV/MV feeders that energize the LV feeder.
@@ -32,6 +38,7 @@ associations:
     targetDescription: \[ZBEX\] The LV feeders that are normally energized by this feeder.
   - source: Feeder
     target: LvSubstation
+    since: 1.2.0
     sourceCardinality: 0..1
     sourceName: normalEnergizingFeeders
     sourceDescription: \[ZBEX\] The HV/MV feeders that energize the LV feeder.

@@ -1,4 +1,5 @@
 name: RegulatingControl
+since: 0.24.0
 description: >-
   Specifies a set of equipment that works together to control a power system quantity such as voltage or flow.
 
@@ -30,6 +31,7 @@ description: >-
   circles (hunting) that is to be used regardless of the attributes minAllowedTargetValue and maxAllowedTargetValue.
 attributes:
   - name: ctPrimary
+    since: 0.33.0
     type: Double
     nullable: true
     description: >-
@@ -57,6 +59,7 @@ attributes:
     nullable: true
     description: Minimum allowed target value (RegulatingControl.targetValue).
   - name: minTargetDeadband
+    since: 0.33.0
     type: Float
     nullable: true
     description: >-
@@ -75,6 +78,7 @@ attributes:
     nullable: false
     description: Phase voltage controlling this regulator, measured at regulator location.
   - name: ratedCurrent
+    since: 0.27.0
     type: Double
     nullable: true
     description: >-

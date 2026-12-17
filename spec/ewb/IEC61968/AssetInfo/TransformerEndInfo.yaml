@@ -1,4 +1,7 @@
 name: TransformerEndInfo
+since: 0.12.0
+services:
+  - Network
 description: Transformer end data.
 attributes:
   - name: connectionKind
@@ -50,26 +53,31 @@ ancestors:
 associations:
   - source: TransformerEndInfo
     target: NoLoadTest
+    since: 0.15.0
     targetCardinality: 0..1
     targetName: energisedEndNoLoadTests
     targetDescription: All no-load test measurements in which this transformer end was energised.
   - source: TransformerEndInfo
     target: OpenCircuitTest
+    since: 0.15.0
     targetCardinality: 0..1
     targetName: energisedEndOpenCircuitTests
     targetDescription: All open-circuit test measurements in which this transformer end was excited.
   - source: TransformerEndInfo
     target: ShortCircuitTest
+    since: 0.15.0
     targetCardinality: 0..1
     targetName: energisedEndShortCircuitTests
     targetDescription: All short-circuit test measurements in which this transformer end was energised.
   - source: TransformerEndInfo
     target: ShortCircuitTest
+    since: 0.15.0
     targetCardinality: 0..1
     targetName: groundedEndShortCircuitTests
     targetDescription: All short-circuit test measurements in which this transformer end was short-circuited.
   - source: TransformerEndInfo
     target: OpenCircuitTest
+    since: 0.15.0
     sourceCardinality: 0..1
     sourceName: openEnd
     sourceDescription: Transformer end measured for induced voltage and angle in this open-circuit test.
@@ -86,6 +94,7 @@ associations:
     targetDescription: Transformer star impedance calculated from this transformer end datasheet.
   - source: TransformerEndInfo
     target: TransformerTankInfo
+    since: 0.13.0
     targetCardinality: 0..1
     targetName: transformerTankInfo
     targetDescription: Transformer tank data that this end description is part of.

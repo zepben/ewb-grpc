@@ -1,4 +1,7 @@
 name: BatteryUnit
+since: 0.11.0
+services:
+  - Network
 description: An electrochemical energy storage device.
 attributes:
   - name: batteryState
@@ -20,6 +23,7 @@ ancestors:
 associations:
   - source: BatteryUnit
     target: BatteryControl
+    since: 0.33.0
     targetCardinality: 0..*
     targetName: batteryControls
     targetDescription: All controls present on this battery.

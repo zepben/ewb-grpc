@@ -1,4 +1,7 @@
 name: EnergySource
+since: 0.1.0
+services:
+  - Network
 description: A generic equivalent for an energy supplier on a transmission or distribution voltage level.
 attributes:
   - name: activePower
@@ -10,6 +13,7 @@ attributes:
 
       Starting value for steady state solutions.
   - name: isExternalGrid
+    since: 0.19.0
     type: Boolean
     nullable: true
     description: >-
@@ -36,18 +40,22 @@ attributes:
     nullable: true
     description: Zero sequence Thevenin resistance in ohms.
   - name: r0_max
+    since: 0.19.0
     type: Double
     nullable: true
     description: Maximum zero sequence Thevenin resistance in ohms.
   - name: r0_min
+    since: 0.19.0
     type: Double
     nullable: true
     description: Minimum zero sequence Thevenin resistance in ohms.
   - name: r_max
+    since: 0.19.0
     type: Double
     nullable: true
     description: Maximum positive sequence Thevenin resistance in ohms.
   - name: r_min
+    since: 0.19.0
     type: Double
     nullable: true
     description: Minimum positive sequence Thevenin resistance in ohms.
@@ -64,10 +72,12 @@ attributes:
     nullable: true
     description: Negative sequence Thevenin resistance in ohms.
   - name: rn_max
+    since: 0.19.0
     type: Double
     nullable: true
     description: Maximum negative sequence Thevenin resistance in ohms.
   - name: rn_min
+    since: 0.19.0
     type: Double
     nullable: true
     description: Minimum negative sequence Thevenin resistance in ohms.
@@ -94,18 +104,22 @@ attributes:
     nullable: true
     description: Zero sequence Thevenin reactance in ohms.
   - name: x0_max
+    since: 0.19.0
     type: Double
     nullable: true
     description: Maximum zero sequence Thevenin reactance in ohms.
   - name: x0_min
+    since: 0.19.0
     type: Double
     nullable: true
     description: Minimum zero sequence Thevenin reactance in ohms.
   - name: x_max
+    since: 0.19.0
     type: Double
     nullable: true
     description: Maximum positive sequence Thevenin reactance in ohms.
   - name: x_min
+    since: 0.19.0
     type: Double
     nullable: true
     description: Minimum positive sequence Thevenin reactance in ohms.
@@ -114,10 +128,12 @@ attributes:
     nullable: true
     description: Negative sequence Thevenin reactance in ohms.
   - name: xn_max
+    since: 0.19.0
     type: Double
     nullable: true
     description: Maximum negative sequence Thevenin reactance in ohms.
   - name: xn_min
+    since: 0.19.0
     type: Double
     nullable: true
     description: Minimum negative sequence Thevenin reactance in ohms.

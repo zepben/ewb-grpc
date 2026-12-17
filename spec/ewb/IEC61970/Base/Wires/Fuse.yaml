@@ -1,4 +1,7 @@
 name: Fuse
+since: 0.1.0
+services:
+  - Network
 description: >-
   An overcurrent protective device with a circuit opening fusible part that is heated and severed by the passage of
   overcurrent through it. A fuse is considered a switching device because it breaks current.
@@ -7,6 +10,7 @@ ancestors:
 associations:
   - source: Fuse
     target: ProtectionRelayFunction
+    since: 0.27.0
     targetCardinality: 0..1
     targetName: function
     targetDescription: The function implemented by this Fuse

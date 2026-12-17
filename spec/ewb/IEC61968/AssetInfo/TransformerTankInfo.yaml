@@ -1,10 +1,14 @@
 name: TransformerTankInfo
+since: 0.12.0
+services:
+  - Network
 description: Set of transformer tank data, from an equipment library.
 ancestors:
   - AssetInfo
 associations:
   - source: TransformerTankInfo
     target: PowerTransformerInfo
+    since: 0.13.0
     sourceCardinality: 0..*
     sourceName: transformerTankInfos
     sourceDescription: Data for all the tanks described by this power transformer data.

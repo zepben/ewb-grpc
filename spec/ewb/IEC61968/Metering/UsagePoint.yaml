@@ -1,19 +1,25 @@
 name: UsagePoint
+since: 0.1.0
+services:
+  - Network
 description: >-
   Logical or physical point in the network to which readings or events may be attributed. Used at the place where a
   physical or virtual meter may be located; however, it is not required that a meter be present.
 attributes:
   - name: approvedInverterCapacity
+    since: 0.24.0
     type: Integer
     nullable: true
     description: \[ZBEX\] The approved inverter capacity at this UsagePoint in volt-amperes.
   - name: connectionCategory
+    since: 0.15.0
     type: String
     nullable: true
     description: >-
       A code used to specify the connection category, e.g., low voltage or low pressure, where the usage point is
       defined.
   - name: isVirtual
+    since: 0.15.0
     type: Boolean
     nullable: true
     description: >-
@@ -23,6 +29,7 @@ attributes:
       Otherwise, the usage point is physical, i.e., there is a logical point in the network where a meter could be
       located to collect meter readings.
   - name: phaseCode
+    since: 0.31.0
     type: PhaseCode
     description: >-
       Phase code. Number of wires and specific nominal phases can be deduced from enumeration literal values. For
@@ -33,6 +40,7 @@ ancestors:
 associations:
   - source: UsagePoint
     target: ContactDetails
+    since: 1.1.0
     targetCardinality: 0..*
     targetName: contacts
     targetDescription: \[ZBEX\] All contact details for this UsagePoint.

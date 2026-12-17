@@ -1,4 +1,7 @@
 name: PowerTransformerEnd
+since: 0.1.0
+services:
+  - Network
 description: >-
   A PowerTransformerEnd is associated with each Terminal of a PowerTransformer.
 
@@ -104,6 +107,7 @@ associations:
     targetDescription: The power transformer of this power transformer end.
   - source: PowerTransformerEnd
     target: TransformerEndRatedS
+    since: 0.25.0
     targetCardinality: 0..*
     targetName: ratings
     targetDescription: \[ZBEX\] The normal apparent power ratings for this PowerTransformerEnd.
