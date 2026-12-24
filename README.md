@@ -1,7 +1,48 @@
 > [!WARNING]
 > Until this warning is removed, the `ChangeSet` and related objects are highly subject to change. Use at your own risk.
 
-# Checklist for model change
+# Model Changes
+
+Model spec changes are now controlled/authored via `cim-ple`. See the [cim-ple README](cim-ple/README.md) for details.
+
+# Validation
+
+Run the following commands to validate the EWB profile:
+
+```bash
+cd /path/to/ewb-grpc/
+
+# Run cim-ple tests - includes some schema/spec validation.
+cim-ple/.venv/Scripts/python -m pytest cim-ple/
+  
+# Run profile-manager tests.
+profile-manager/gradlew -p profile-manager test --console=plain
+
+# Run spec format linting - Linux.
+spec/.venv/Scripts/yamllint --strict -c spec/.yamllint.yaml spec/
+
+# Run spec format linting - Windows (assuming you have the correct git options, otherwise use the Linux one above).
+spec/.venv/Scripts/yamllint --strict  -d "{extends: spec/.yamllint.yaml, rules: {new-lines: {type: dos}}}" spec/
+
+# Run spec content linting.
+spec/.venv/Scripts/python -m pytest spec -q -p no:cacheprovider
+```
+
+If you need to create a `venv` for `cim-ple` or `spec`:
+
+```bash
+cd /path/to/ewb-grpc/
+
+# venv for cim-ple.
+/path/to/required/python -m venv cim-ple/.venv
+cim-ple/.venv/Scripts/python -m pip install -e cim-ple/[test]
+
+# venv for spec
+/path/to/required/python -m venv spec/.venv
+spec/.venv/Scripts/python -m pip install jsonschema pytest pyyaml yamllint
+```
+
+# Checklist for Model Change
 
 1. Update change log - `changelog.md`
 2. Existing messages updated for new attributes or associations - `proto/zepben/protobuf/cim`

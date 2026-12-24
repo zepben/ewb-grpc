@@ -37,6 +37,9 @@ done this before) - you then probably want to edit the `python`, `java`, `dart`,
   - If a class is [ZBEX] all attrs are to be annotated with [ZBEX] also, the reader 
     should immediately know they are dealing with a zepben attr or class
   - Any attr or class that deviates from CIM is [ZBEX]
+  - In the spec yaml, write the marker as plain `[ZBEX]` at the start of the description, never
+    `\[ZBEX\]`. A value can't start with `[` unquoted, as yaml reads it as a list, so quote it
+    (`description: '[ZBEX] Foo.'`) or use a `>-` block.
 
 ### spec files ###
 
@@ -63,16 +66,16 @@ done this before) - you then probably want to edit the `python`, `java`, `dart`,
           
             ```yaml
             name: ContactMethodType
-            description: \[ZBEX\] The method to use to make contact with a person or company.
+            description: '[ZBEX] The method to use to make contact with a person or company.'
             attributes:
-            - name: UNKNOWN
-              description: \[ZBEX\] Unknown contact method type.
-            - name: EMAIL
-              description: \[ZBEX\] Contact via email using the primary address.
-            - name: PHONE
-              description: \[ZBEX\] Contact by call using the primary phone number.
-            - name: MAIL
-              description: \[ZBEX\] Letter by post to the contact address is the method of contact.
+              - name: UNKNOWN
+                description: '[ZBEX] Unknown contact method type.'
+              - name: EMAIL
+                description: '[ZBEX] Contact via email using the primary address.'
+              - name: PHONE
+                description: '[ZBEX] Contact by call using the primary phone number.'
+              - name: MAIL
+                description: '[ZBEX] Letter by post to the contact address is the method of contact.'
             ```
         [//]: # (TODO: needs more info, also whats here is probably inaccurate)
     - attributes:

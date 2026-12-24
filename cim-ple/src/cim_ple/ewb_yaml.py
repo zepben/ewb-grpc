@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from io import StringIO
 from pathlib import Path
 from typing import Any
 
@@ -142,6 +143,36 @@ def apply_text_changes(source: str, class_spec: ClassSpec, marks: ClassMarks) ->
     return text
 
 
+SPEC_LINE_WIDTH = 120
+SPEC_SEQUENCE_INDENT = "  "
+
+
+def longest_word(data: Any) -> int:
+    if isinstance(data, dict):
+        return max((max(longest_word(key), longest_word(value)) for key, value in data.items()), default=0)
+    if isinstance(data, list):
+        return max((longest_word(value) for value in data), default=0)
+    return max((len(word) for word in str(data).split()), default=0)
+
+
+def emitter_width(data: Any, indent: str = "") -> int:
+    """Width to give a YAML emitter so its output, prefixed by ``indent``, stays within the spec line length.
+
+    The emitters only break at the first space after passing their width, so lines can overrun by one word.
+    """
+    return max(SPEC_LINE_WIDTH - len(indent) - longest_word(data) - 1, 40)
+
+
+def indent_lines(text: str, indent: str) -> list[str]:
+    return [f"{indent}{line}" if line.strip() else line for line in text.splitlines(keepends=True)]
+
+
+def dump_list_item(item: dict[str, Any], indent: str) -> list[str]:
+    """Render one list item in the spec's style, with the dash at ``indent``."""
+    rendered = yaml.safe_dump([item], sort_keys=False, allow_unicode=True, width=emitter_width(item, indent))
+    return indent_lines(rendered, indent)
+
+
 def patch_yaml_item(
     source: str, section: str, key: str, value: str, item: dict[str, Any] | None, include: bool
 ) -> str:
@@ -151,9 +182,15 @@ def patch_yaml_item(
     if section_start is None:
         if not include or item is None:
             return source
-        return source.rstrip("\n") + f"\n{section}:\n" + yaml.safe_dump([item], sort_keys=False, allow_unicode=True)
+        return source.rstrip("\n") + f"\n{section}:\n" + "".join(dump_list_item(item, SPEC_SEQUENCE_INDENT))
     section_end = next((index for index in range(section_start + 1, len(lines)) if lines[index] and not lines[index][0].isspace() and not lines[index].startswith("-")), len(lines))
-    starts = [index for index in range(section_start + 1, section_end) if lines[index].startswith("- ")]
+    # Follow the indent the file already uses for this list, so older column-0 files still patch cleanly.
+    sequence_indent = next(
+        (line[: len(line) - len(line.lstrip(" "))] for line in lines[section_start + 1:section_end] if line.lstrip(" ").startswith("- ")),
+        SPEC_SEQUENCE_INDENT,
+    )
+    item_prefix = f"{sequence_indent}- "
+    starts = [index for index in range(section_start + 1, section_end) if lines[index].startswith(item_prefix)]
     match_start = next((start for start in starts if any(line.strip() in {f"{key}: {value}", f"- {key}: {value}"} for line in lines[start:next((item for item in starts if item > start), section_end)])), None)
     if match_start is not None:
         match_end = next((start for start in starts if start > match_start), section_end)
@@ -164,15 +201,19 @@ def patch_yaml_item(
         elif section == "associations" and item:
             for field in ("sourceCardinality", "sourceName", "sourceDescription"):
                 if field in item and not any(line.lstrip().startswith(f"{field}:") for line in lines[match_start:match_end]):
-                    rendered = yaml.safe_dump({field: item[field]}, sort_keys=False, allow_unicode=True, width=100000)
-                    rendered_lines = [f"  {line}" for line in rendered.splitlines(keepends=True)]
+                    field_indent = " " * len(item_prefix)
+                    field_data = {field: item[field]}
+                    rendered = yaml.safe_dump(
+                        field_data, sort_keys=False, allow_unicode=True, width=emitter_width(field_data, field_indent)
+                    )
+                    rendered_lines = indent_lines(rendered, field_indent)
                     lines[match_end:match_end] = rendered_lines
                     match_end += len(rendered_lines)
         else:
             return source
         return "".join(lines)
     if include and item is not None:
-        lines[section_end:section_end] = yaml.safe_dump([item], sort_keys=False, allow_unicode=True).splitlines(keepends=True)
+        lines[section_end:section_end] = dump_list_item(item, sequence_indent)
     return "".join(lines)
 
 
@@ -191,7 +232,11 @@ def write_ewb_spec(spec_directory: Path, class_spec: ClassSpec, marks: ClassMark
         return True
     round_trip_yaml = YAML(typ="rt")
     round_trip_yaml.preserve_quotes = True
-    round_trip_yaml.width = 120
-    with destination.open("w", encoding="utf-8") as stream:
-        round_trip_yaml.dump(ewb_spec_data(class_spec, marks), stream)
+    round_trip_yaml.indent(mapping=2, sequence=len(SPEC_SEQUENCE_INDENT) + 2, offset=len(SPEC_SEQUENCE_INDENT))
+    data = ewb_spec_data(class_spec, marks)
+    round_trip_yaml.width = emitter_width(data)
+    stream = StringIO()
+    round_trip_yaml.dump(data, stream)
+    # ruamel leaves a trailing space where it wraps plain scalars; it is not part of the value.
+    destination.write_text("".join(f"{line.rstrip()}\n" for line in stream.getvalue().splitlines()), encoding="utf-8")
     return True
