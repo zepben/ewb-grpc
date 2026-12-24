@@ -577,3 +577,14 @@ def test_enum_classes_cant_have_service(tree, check):
                and f.data.get("services")
         ]
     )
+
+
+@ewb_only
+def test_all_classes_have_since(tree, check):
+    check(
+        [
+            f"{f.rel}: all EWB profile classes must have a since value"
+            for f in class_files("ewb")
+            if not f.data.get("since")
+        ]
+    )
