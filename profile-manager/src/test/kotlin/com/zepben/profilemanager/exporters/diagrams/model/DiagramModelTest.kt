@@ -33,7 +33,8 @@ class DiagramModelTest {
 
     private val connectivityNode = Class(
         name = "ConnectivityNode",
-        description = """\[ZBEX\] Pretend extension.""",
+        isZbex = true,
+        description = "Pretend extension.",
         associations = mutableListOf(terminalToNode.swap()),
     )
 
@@ -41,7 +42,7 @@ class DiagramModelTest {
 
     private val phaseCode = Class(
         name = "PhaseCode",
-        attributes = mutableListOf(Attribute(name = "ABC", type = null), Attribute(name = "Y", type = null, description = "/[ZBEX/] Unknown phase.")),
+        attributes = mutableListOf(Attribute(name = "ABC", type = null), Attribute(name = "Y", isZbex = true, type = null, description = "Unknown phase.")),
     )
 
     private val conductingEquipment = Class(
