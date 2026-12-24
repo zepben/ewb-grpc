@@ -539,3 +539,41 @@ def test_attribute_names_are_camel_case(tree, check):
             if not CAMEL_CASE.match(str(a.get("name")))
         ]
     )
+
+
+@ewb_only
+def test_leaf_classes_must_have_service(tree, check):
+    check(
+        [
+            f"{f.rel}: leaf classes must have services"
+            for f in class_files("ewb")
+            if f.data.get("type") != "enum"
+               and not f.data.get("descendants")
+               and not f.data.get("services")
+        ]
+    )
+
+
+@ewb_only
+def test_only_leaf_classes_can_have_service(tree, check):
+    check(
+        [
+            f"{f.rel}: only leaf classes can have services"
+            for f in class_files("ewb")
+            if f.data.get("type") != "enum"
+               and f.data.get("descendants")
+               and f.data.get("services")
+        ]
+    )
+
+
+@ewb_only
+def test_enum_classes_cant_have_service(tree, check):
+    check(
+        [
+            f"{f.rel}: enum classes can't have services"
+            for f in class_files("ewb")
+            if f.data.get("type") == "enum"
+               and f.data.get("services")
+        ]
+    )
