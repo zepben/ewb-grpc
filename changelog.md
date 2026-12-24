@@ -1,7 +1,7 @@
 # Zepben Protobuf and GRPC definitions
 ## [1.11.0] - UNRELEASED
 ### Breaking Changes
-* None.
+* The EWB profile YAML spec files now identify extensions with `isZbex` instead of a marker in the `description`.
 
 ### New Features
 * None.

@@ -10,7 +10,6 @@ package com.zepben.profilemanager.exporters.diagrams.model
 
 import com.zepben.profilemanager.exporters.ClassIndex
 import com.zepben.profilemanager.exporters.ZBEX_STEREOTYPE
-import com.zepben.profilemanager.exporters.isZbex
 import com.zepben.profilemanager.models.Class
 import com.zepben.profilemanager.models.Link
 
@@ -104,7 +103,7 @@ class DiagramModelBuilder(private val index: ClassIndex) {
     private fun Class.toNode(url: String, absentParents: List<String>): DiagramNode {
         val stereotypes = listOfNotNull(
             ENUMERATION_STEREOTYPE.takeIf { isEnum },
-            ZBEX_STEREOTYPE.takeIf { description.isZbex() },
+            ZBEX_STEREOTYPE.takeIf { isZbex },
         )
 
         val rows = attributes().map { attr ->
@@ -117,10 +116,10 @@ class DiagramModelBuilder(private val index: ClassIndex) {
                     if (attr.nullable == true)
                         append(" [0..1]")
                 }
-            AttributeRow(text, attr.description.isZbex())
+            AttributeRow(text, attr.isZbex)
         }
 
-        return DiagramNode(name, url, stereotypes, description.isZbex(), rows, absentParents)
+        return DiagramNode(name, url, stereotypes, isZbex, rows, absentParents)
     }
 
 }

@@ -83,12 +83,10 @@ class MockYamlType:
         return 'TODO()'
 
 class DocumentedName:
-    def __init__(self, name: str, description: str):
+    def __init__(self, name: str, is_zbex: bool, description: str):
         self.name = name
+        self.is_zbex = is_zbex
         self.description = description.replace('\\[', '[').replace('\\]', ']')
-
-    def is_zbex(self):
-        return self.description.startswith('[ZBEX]')
 
     def __str__(self):
         return f'name={self.name},description="{self.description}"'
@@ -151,5 +149,3 @@ class ClassSpec:
     def __post_init__(self):
         if isinstance(self.base_class, list):
             self.base_class = self.base_class[0]
-
-
