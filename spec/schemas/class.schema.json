@@ -8,6 +8,8 @@
   "additionalProperties": false,
   "properties": {
     "name": { "type": "string" },
+    "since": { "$ref": "#/$defs/since" },
+    "services": { "type": "array", "items": { "type": "string", "enum": ["Customer", "Diagram", "Network", "Variant"] }, "uniqueItems": true },
     "type": { "const": "enum" },
     "description": { "type": "string" },
     "attributes": { "type": "array", "items": { "$ref": "#/$defs/attribute" } },
@@ -29,6 +31,7 @@
       "additionalProperties": false,
       "properties": {
         "name": { "type": "string" },
+        "since": { "$ref": "#/$defs/since" },
         "type": { "type": "string" },
         "nullable": { "type": "boolean" },
         "description": { "type": "string" }
@@ -41,6 +44,7 @@
       "properties": {
         "source": { "type": "string" },
         "target": { "type": "string" },
+        "since": { "$ref": "#/$defs/since" },
         "sourceCardinality": { "$ref": "#/$defs/cardinality" },
         "sourceName": { "type": "string" },
         "sourceDescription": { "type": "string" },
@@ -53,6 +57,11 @@
       "type": "string",
       "pattern": "^[0-9]+(\\.\\.([0-9]+|\\*))?$",
       "examples": ["0..1", "1", "0..*", "1..*"]
+    },
+    "since": {
+      "type": "string",
+      "pattern": "^[0-9]+.[0-9]+.[0-9]+$",
+      "examples": ["0.1.0"]
     }
   }
 }

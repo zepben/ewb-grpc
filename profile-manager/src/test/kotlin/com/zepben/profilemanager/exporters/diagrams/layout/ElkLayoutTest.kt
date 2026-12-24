@@ -9,14 +9,10 @@
 package com.zepben.profilemanager.exporters.diagrams.layout
 
 import com.zepben.profilemanager.exporters.classIndexOf
-import com.zepben.profilemanager.exporters.diagrams.model.DiagramClass
-import com.zepben.profilemanager.exporters.diagrams.model.DiagramDefinition
-import com.zepben.profilemanager.exporters.diagrams.model.DiagramModelBuilder
-import com.zepben.profilemanager.exporters.diagrams.model.DiagramNode
 import com.zepben.profilemanager.exporters.diagrams.GENERALISATION_ARROW
 import com.zepben.profilemanager.exporters.diagrams.MIN_ARROW_STEM
 import com.zepben.profilemanager.exporters.diagrams.STEREOTYPE_FONT_SIZE
-import com.zepben.profilemanager.exporters.diagrams.model.EdgeKind
+import com.zepben.profilemanager.exporters.diagrams.model.*
 import com.zepben.profilemanager.models.Class
 import com.zepben.profilemanager.models.Link
 import kotlin.test.Test
@@ -32,7 +28,18 @@ class ElkLayoutTest {
     private val protectedSwitch = Class(
         name = "ProtectedSwitch",
         ancestors = mutableListOf("Switch"),
-        associations = mutableListOf(Link("ProtectedSwitch", "Switch", "0..1", "protected", null, "0..1", "switch", null)),
+        associations = mutableListOf(
+            Link(
+                source = "ProtectedSwitch",
+                target = "Switch",
+                sourceCardinality = "0..1",
+                sourceName = "protected",
+                sourceDescription = null,
+                targetCardinality = "0..1",
+                targetName = "switch",
+                targetDescription = null
+            )
+        ),
     )
 
     private val model = DiagramModelBuilder(classIndexOf(switch, protectedSwitch, *leaves.toTypedArray()))
@@ -94,8 +101,37 @@ class ElkLayoutTest {
     fun `wholes are drawn above their parts`() {
         // Each link is recorded from the part's side, but the result mustn't depend on which side or name order.
         val region = Class(name = "Region")
-        val subRegion = Class(name = "ASubRegion", associations = mutableListOf(Link("ASubRegion", "Region", "0..*", "subRegions", null, "0..1", "region", null)))
-        val site = Class(name = "Site", associations = mutableListOf(Link("Site", "ASubRegion", "0..*", "sites", null, "1", "subRegion", null)))
+        val subRegion =
+            Class(
+                name = "ASubRegion",
+                associations = mutableListOf(
+                    Link(
+                        source = "ASubRegion",
+                        target = "Region",
+                        sourceCardinality = "0..*",
+                        sourceName = "subRegions",
+                        sourceDescription = null,
+                        targetCardinality = "0..1",
+                        targetName = "region",
+                        targetDescription = null
+                    )
+                )
+            )
+        val site = Class(
+            name = "Site",
+            associations = mutableListOf(
+                Link(
+                    source = "Site",
+                    target = "ASubRegion",
+                    sourceCardinality = "0..*",
+                    sourceName = "sites",
+                    sourceDescription = null,
+                    targetCardinality = "1",
+                    targetName = "subRegion",
+                    targetDescription = null
+                )
+            )
+        )
         val model = DiagramModelBuilder(classIndexOf(region, subRegion, site)).build(
             DiagramDefinition(
                 "Test",
@@ -116,7 +152,20 @@ class ElkLayoutTest {
         val top = Class(name = "Top")
         val middle = Class(name = "Middle", ancestors = mutableListOf("Top"))
         val bottom = Class(name = "Bottom", ancestors = mutableListOf("Middle"))
-        val side = Class(name = "Side", ancestors = mutableListOf("Top"), associations = mutableListOf(Link("Side", "Bottom", "0..1", "side", null, "0..1", "bottom", null)))
+        val side = Class(
+            name = "Side", ancestors = mutableListOf("Top"), associations = mutableListOf(
+                Link(
+                    source = "Side",
+                    target = "Bottom",
+                    sourceCardinality = "0..1",
+                    sourceName = "side",
+                    sourceDescription = null,
+                    targetCardinality = "0..1",
+                    targetName = "bottom",
+                    targetDescription = null
+                )
+            )
+        )
         val model = DiagramModelBuilder(classIndexOf(top, middle, bottom, side)).build(
             DiagramDefinition(
                 "Test",

@@ -144,14 +144,14 @@ class EnterpriseArchitectDatabase(inputSource: File, private val warn: (String) 
             }
 
             val assoc = Link(
-                startNode.name,
-                endNode.name,
-                sourceCardinality,
-                sourceRole,
-                sourceDescription,
-                endCardinality,
-                endRole,
-                endDescription
+                source = startNode.name,
+                target = endNode.name,
+                sourceCardinality = sourceCardinality,
+                sourceName = sourceRole,
+                sourceDescription = sourceDescription,
+                targetCardinality = endCardinality,
+                targetName = endRole,
+                targetDescription = endDescription
             )
 
             item.addAssociation(assoc)
@@ -169,7 +169,11 @@ class EnterpriseArchitectDatabase(inputSource: File, private val warn: (String) 
             }
             val notes = attrs.getString("Notes")?.fixWindowsNewLines()?.trim()
 
-            val attr = Attribute(name, type, description = notes)
+            val attr = Attribute(
+                name = name,
+                type = type,
+                description = notes
+            )
             item.addAttribute(attr)
         }
     }
