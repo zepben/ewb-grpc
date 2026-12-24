@@ -196,6 +196,16 @@ def schema_error(error: ValidationError) -> str:
         items = [json.dumps(i, sort_keys=True) for i in cast(list, error.instance)]
         duplicates = sorted({i for i in items if items.count(i) > 1})
         return f"{where}: has duplicate items {', '.join(duplicates)}"
+
+    # Special case for services list.
+    if (
+        error.validator == "maxItems"
+        and list(error.schema_path)[-2:] == ["then", "maxItems"]
+        and error.absolute_path
+        and error.absolute_path[-1] == "services"
+    ):
+        return f"{where}: 'Inline' cannot be combined with other items."
+
     return f"{where}: {error.message}"
 
 

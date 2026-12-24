@@ -21,4 +21,8 @@ enum class ServiceName {
     Network,
     @Suppress("unused")
     Variant,
+
+    // Inline is used to indicate the leaf class is not added directly to a service, but is instead inlined into other classes.
+    @Suppress("unused")
+    Inline,
 }
