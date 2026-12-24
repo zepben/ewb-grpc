@@ -1,4 +1,7 @@
 name: StreetDetail
+since: 0.19.0
+services:
+  - Inline
 description: Street details, in the context of address.
 attributes:
   - name: buildingName
@@ -9,9 +12,11 @@ attributes:
       entry from the street, but may be located inside a larger structure such as a building, complex, office block,
       apartment, etc.
   - name: buildingNumber
+    since: 1.1.0
+    isZbex: true
     type: String
     nullable: true
-    description: \[ZBEX\] The number of the building.
+    description: The number of the building.
   - name: displayAddress
     type: String
     nullable: true

@@ -1,4 +1,5 @@
 name: TransformerEnd
+since: 0.1.0
 description: >-
   A conducting connection point of a power transformer. It corresponds to a physical transformer winding terminal.  In
   earlier CIM versions, the TransformerWinding class served a similar purpose, but this class is more flexible because
@@ -43,6 +44,7 @@ associations:
     targetDescription: Ratio tap changer associated with this transformer end.
   - source: TransformerEnd
     target: TransformerStarImpedance
+    since: 0.12.0
     targetCardinality: 0..1
     targetName: starImpedance
     targetDescription: >-

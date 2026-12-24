@@ -19,8 +19,17 @@ class AssociationMergerTest {
 
     @Test
     fun `merging fills in the missing end of a one sided copy`() {
-        val full = Link("A", "B", "0..1", "a", null, "0..*", "bs", null)
-        val oneSided = Link("B", "A", targetCardinality = "0..1", targetName = "a")
+        val full = Link(
+            source = "A",
+            target = "B",
+            sourceCardinality = "0..1",
+            sourceName = "a",
+            sourceDescription = null,
+            targetCardinality = "0..*",
+            targetName = "bs",
+            targetDescription = null
+        )
+        val oneSided = Link(source = "B", target = "A", targetCardinality = "0..1", targetName = "a")
 
         assertEquals(listOf(full), AssociationMerger.merge(listOf(oneSided, full)))
     }
@@ -29,12 +38,48 @@ class AssociationMergerTest {
     fun `copies are paired even when the files disagree on role names`() {
         // As recorded in Equipment.yaml and EquipmentContainer.yaml.
         val fromEquipment = listOf(
-            Link("Equipment", "EquipmentContainer", "0..*", "equipment", null, "0..1", "containers", null),
-            Link("Equipment", "EquipmentContainer", "0..*", "equipment", null, "0..1", "currentContainers", null),
+            Link(
+                source = "Equipment",
+                target = "EquipmentContainer",
+                sourceCardinality = "0..*",
+                sourceName = "equipment",
+                sourceDescription = null,
+                targetCardinality = "0..1",
+                targetName = "containers",
+                targetDescription = null
+            ),
+            Link(
+                source = "Equipment",
+                target = "EquipmentContainer",
+                sourceCardinality = "0..*",
+                sourceName = "equipment",
+                sourceDescription = null,
+                targetCardinality = "0..1",
+                targetName = "currentContainers",
+                targetDescription = null
+            ),
         )
         val fromContainer = listOf(
-            Link("EquipmentContainer", "Equipment", "0..1", "equipmentContainer", null, "0..*", "equipment", null),
-            Link("EquipmentContainer", "Equipment", "0..1", "equipmentContainer", null, "0..*", "currentEquipment", null),
+            Link(
+                source = "EquipmentContainer",
+                target = "Equipment",
+                sourceCardinality = "0..1",
+                sourceName = "equipmentContainer",
+                sourceDescription = null,
+                targetCardinality = "0..*",
+                targetName = "equipment",
+                targetDescription = null
+            ),
+            Link(
+                source = "EquipmentContainer",
+                target = "Equipment",
+                sourceCardinality = "0..1",
+                sourceName = "equipmentContainer",
+                sourceDescription = null,
+                targetCardinality = "0..*",
+                targetName = "currentEquipment",
+                targetDescription = null
+            ),
         )
 
         val merged = AssociationMerger.merge(fromEquipment + fromContainer)
@@ -48,8 +93,26 @@ class AssociationMergerTest {
 
     @Test
     fun `copies with nothing in common are not paired`() {
-        val a = Link("A", "B", "0..1", "parent", null, "0..*", "children", null)
-        val b = Link("B", "A", "1", "owner", null, "1..*", "items", null)
+        val a = Link(
+            source = "A",
+            target = "B",
+            sourceCardinality = "0..1",
+            sourceName = "parent",
+            sourceDescription = null,
+            targetCardinality = "0..*",
+            targetName = "children",
+            targetDescription = null
+        )
+        val b = Link(
+            source = "B",
+            target = "A",
+            sourceCardinality = "1",
+            sourceName = "owner",
+            sourceDescription = null,
+            targetCardinality = "1..*",
+            targetName = "items",
+            targetDescription = null
+        )
 
         assertEquals(2, AssociationMerger.merge(listOf(a, b)).size)
     }
@@ -57,8 +120,26 @@ class AssociationMergerTest {
     @Test
     fun `owners cardinality wins when copies with matching names disagree`() {
         // As recorded in Feeder.yaml and LvFeeder.yaml: Feeder.yaml guesses 0..1 for the end LvFeeder owns as 0..*.
-        val fromFeeder = Link("Feeder", "LvFeeder", "0..1", "normalEnergizingFeeders", null, "0..*", "normalEnergizedLvFeeders", null)
-        val fromLvFeeder = Link("LvFeeder", "Feeder", "0..*", "normalEnergizedLvFeeders", null, "0..*", "normalEnergizingFeeders", null)
+        val fromFeeder = Link(
+            source = "Feeder",
+            target = "LvFeeder",
+            sourceCardinality = "0..1",
+            sourceName = "normalEnergizingFeeders",
+            sourceDescription = null,
+            targetCardinality = "0..*",
+            targetName = "normalEnergizedLvFeeders",
+            targetDescription = null
+        )
+        val fromLvFeeder = Link(
+            source = "LvFeeder",
+            target = "Feeder",
+            sourceCardinality = "0..*",
+            sourceName = "normalEnergizedLvFeeders",
+            sourceDescription = null,
+            targetCardinality = "0..*",
+            targetName = "normalEnergizingFeeders",
+            targetDescription = null
+        )
 
         val merged = AssociationMerger.merge(listOf(fromFeeder, fromLvFeeder)).single()
 
@@ -67,8 +148,26 @@ class AssociationMergerTest {
 
     @Test
     fun `distinct associations between the same classes are kept`() {
-        val first = Link("A", "B", "0..1", "a", null, "0..*", "bs", null)
-        val second = Link("A", "B", "0..1", "otherA", null, "0..*", "otherBs", null)
+        val first = Link(
+            source = "A",
+            target = "B",
+            sourceCardinality = "0..1",
+            sourceName = "a",
+            sourceDescription = null,
+            targetCardinality = "0..*",
+            targetName = "bs",
+            targetDescription = null
+        )
+        val second = Link(
+            source = "A",
+            target = "B",
+            sourceCardinality = "0..1",
+            sourceName = "otherA",
+            sourceDescription = null,
+            targetCardinality = "0..*",
+            targetName = "otherBs",
+            targetDescription = null
+        )
 
         assertEquals(2, AssociationMerger.merge(listOf(first, second, second.swap())).size)
     }

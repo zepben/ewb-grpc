@@ -52,7 +52,7 @@ package {package}
 
         base_class_def = f' : {self.class_spec.base_class}(mRID)' if self.class_spec.base_class else ''
         return (self.generate_class_doc() + '\n'
-                + ('@ZBEX\n' if self.class_spec.name.is_zbex() else '')
+                + ('@ZBEX\n' if self.class_spec.name.is_zbex else '')
                 + f'class {self.class_spec.name.name}(mRID: String){base_class_def} {{\n'
                 + self.indent('\n'.join(private_vars)) + '\n'
                 + f'{body}\n'
@@ -67,7 +67,7 @@ package {package}
 
         return self.indent(
             comment
-            + ('@ZBEX\n' if attribute.is_zbex() else '')
+            + ('@ZBEX\n' if attribute.is_zbex else '')
             + f'var {attribute.name}: {to_kt(attribute.field_type)}'
             + ('? = null' if attribute.is_nullable else ' = TODO()')
         )
@@ -89,7 +89,7 @@ package {package}
             var_def = f"var {var_name}: {association.field_type}? = null"
 
         return self.indent(comment
-                           + ('@ZBEX\n' if association.is_zbex() else '')
+                           + ('@ZBEX\n' if association.is_zbex else '')
                            + var_def)
 
     def generate_imports(self) -> str:

@@ -1,4 +1,5 @@
 name: EndDevice
+since: 0.1.0
 description: >-
   Asset container that performs one or more end device functions. One type of end device is a meter which can perform
   metering, load management, connect/disconnect, accounting functions, etc. Some end devices, such as ones monitoring
@@ -22,6 +23,7 @@ associations:
     targetDescription: Customer owning this end device.
   - source: EndDevice
     target: EndDeviceFunction
+    since: 0.33.0
     targetCardinality: 0..*
     targetName: endDeviceFunctions
     targetDescription: All end device functions this end device performs.

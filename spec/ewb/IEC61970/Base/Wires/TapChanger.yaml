@@ -1,4 +1,5 @@
 name: TapChanger
+since: 0.1.0
 description: Mechanism for changing transformer winding tap positions.
 attributes:
   - name: controlEnabled
@@ -70,6 +71,7 @@ descendants:
 associations:
   - source: TapChanger
     target: TapChangerControl
+    since: 0.24.0
     targetCardinality: 0..1
     targetName: tapChangerControl
     targetDescription: The regulating control scheme in which this tap changer participates.

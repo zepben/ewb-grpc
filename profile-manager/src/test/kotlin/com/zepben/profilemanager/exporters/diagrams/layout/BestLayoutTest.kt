@@ -26,7 +26,18 @@ class BestLayoutTest {
     private val protectedSwitch = Class(
         name = "ProtectedSwitch",
         ancestors = mutableListOf("Switch"),
-        associations = mutableListOf(Link("ProtectedSwitch", "Switch", "0..1", "protected", null, "0..1", "switch", null)),
+        associations = mutableListOf(
+            Link(
+                source = "ProtectedSwitch",
+                target = "Switch",
+                sourceCardinality = "0..1",
+                sourceName = "protected",
+                sourceDescription = null,
+                targetCardinality = "0..1",
+                targetName = "switch",
+                targetDescription = null
+            )
+        ),
     )
 
     private val model = DiagramModelBuilder(classIndexOf(switch, protectedSwitch, *leaves.toTypedArray()))

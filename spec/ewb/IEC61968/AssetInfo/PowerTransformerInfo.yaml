@@ -1,9 +1,13 @@
 name: PowerTransformerInfo
+since: 0.11.0
+services:
+  - Network
 description: Set of power transformer data, from an equipment library.
 ancestors:
   - AssetInfo
 associations:
   - source: PowerTransformerInfo
+    since: 0.12.0
     target: TransformerTankInfo
     sourceCardinality: 0..1
     sourceName: powerTransformerInfo

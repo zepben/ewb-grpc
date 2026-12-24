@@ -1,4 +1,7 @@
 name: TelephoneNumber
+since: 1.1.0
+services:
+  - Inline
 description: Telephone number.
 attributes:
   - name: areaCode
@@ -14,9 +17,10 @@ attributes:
     nullable: true
     description: Country code.
   - name: description
+    isZbex: true
     type: String
     nullable: true
-    description: "[ZBEX] Description for phone number, e.g: home, work, mobile."
+    description: "Description for phone number, e.g: home, work, mobile."
   - name: dialOut
     type: String
     nullable: true
@@ -30,9 +34,10 @@ attributes:
     nullable: true
     description: (if applicable) Prefix used when calling an international number.
   - name: isPrimary
+    isZbex: true
     type: Boolean
     nullable: true
-    description: \[ZBEX\] Is this phone number the primary number for the contact?
+    description: Is this phone number the primary number for the contact?
   - name: ituPhone
     type: String
     nullable: true

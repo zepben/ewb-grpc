@@ -12,20 +12,35 @@ Run the following commands to validate the EWB profile:
 ```bash
 cd /path/to/ewb-grpc/
 
-# Run cim-ple tests - includes some schema/spec validation.
+#####################
+# Run cim-ple tests #
+#####################
+
 cim-ple/.venv/Scripts/python -m pytest cim-ple/
   
-# Run profile-manager tests.
+#############################
+# Run profile-manager tests #
+#############################
+
 profile-manager/gradlew -p profile-manager test --console=plain
 
-# Run spec format linting - Linux.
+###########################
+# Run spec format linting #
+###########################
+
 spec/.venv/Scripts/yamllint --strict -c spec/.yamllint.yaml spec/
 
-# Run spec format linting - Windows (assuming you have the correct git options, otherwise use the Linux one above).
-spec/.venv/Scripts/yamllint --strict  -d "{extends: spec/.yamllint.yaml, rules: {new-lines: {type: dos}}}" spec/
+# alternatively on Windows assuming you have the git options for windows line ending
+# spec/.venv/Scripts/yamllint --strict  -d "{extends: spec/.yamllint.yaml, rules: {new-lines: {type: dos}}}" spec/
 
-# Run spec content linting.
+############################
+# Run spec content linting #
+############################
+
 spec/.venv/Scripts/python -m pytest spec -q -p no:cacheprovider
+
+# alternatively with filter to reduce output noise:
+# spec/.venv/Scripts/python -m pytest spec -q -p no:cacheprovider | grep -E "def test| new violation:| fixed, remove|passed"
 ```
 
 If you need to create a `venv` for `cim-ple` or `spec`:

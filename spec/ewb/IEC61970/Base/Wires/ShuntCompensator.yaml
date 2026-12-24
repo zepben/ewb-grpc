@@ -1,4 +1,5 @@
 name: ShuntCompensator
+since: 0.1.0
 description: >-
   A shunt capacitor or reactor or switchable bank of shunt capacitors or reactors. A section of a shunt compensator is
   an individual capacitor or reactor.  A negative value for reactivePerSection indicates that the compensator is a
@@ -40,6 +41,8 @@ descendants:
 associations:
   - source: ShuntCompensator
     target: Terminal
+    since: 1.2.0
+    isZbex: true
     targetCardinality: 0..1
     targetName: groundingTerminal
-    targetDescription: \[ZBEX\] The terminal connecting to grounded network.
+    targetDescription: The terminal connecting to grounded network.

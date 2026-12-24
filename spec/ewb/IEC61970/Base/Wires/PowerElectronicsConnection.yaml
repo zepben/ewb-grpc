@@ -1,130 +1,175 @@
 name: PowerElectronicsConnection
+since: 0.11.0
+services:
+  - Network
 description: >-
   A connection to the AC network for energy production or consumption that uses power electronics rather than rotating
   machines.
 attributes:
   - name: inverterStandard
+    since: 0.24.0
+    isZbex: true
     type: String
     nullable: true
-    description: \[ZBEX\] The standard this inverter follows, such as AS4777.2:2020
+    description: The standard this inverter follows, such as AS4777.2:2020
   - name: invFixReactivePower
+    since: 0.24.0
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Static Reactive Power, specified in a percentage output of the system. Permitted range is between -1.0
+      Static Reactive Power, specified in a percentage output of the system. Permitted range is between -1.0
       and 1.0 (inclusive), with a negative sign referring to “sink”.
   - name: invReactivePowerMode
+    since: 0.24.0
+    isZbex: true
     type: Boolean
     nullable: true
-    description: \[ZBEX\] If true, enables Static Reactive Power mode on the inverter.
+    description: If true, enables Static Reactive Power mode on the inverter.
   - name: invVarRespQAtV1
+    since: 0.24.0
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Power output set point 1 as a percentage of rated output for inverter Volt-VAr response mode. Permitted
+      Power output set point 1 as a percentage of rated output for inverter Volt-VAr response mode. Permitted
       range is between -0.6 and 0 (inclusive) with a negative number referring to a sink.
   - name: invVarRespQAtV2
+    since: 0.24.0
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Power output set point 2 as a percentage of rated output for inverter Volt-VAr response mode. Permitted
+      Power output set point 2 as a percentage of rated output for inverter Volt-VAr response mode. Permitted
       range is between -0.6 and 0 (inclusive) with a negative number referring to a sink.
   - name: invVarRespQAtV3
+    since: 0.24.0
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Power output set point 3 as a percentage of rated output for inverter Volt-VAr response mode. Permitted
+      Power output set point 3 as a percentage of rated output for inverter Volt-VAr response mode. Permitted
       range is between -0.6 and 0 (inclusive) with a negative number referring to a sink.
   - name: invVarRespQAtV4
+    since: 0.24.0
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Power output set point 4 as a percentage of rated output for inverter Volt-VAr response mode. Permitted
+      Power output set point 4 as a percentage of rated output for inverter Volt-VAr response mode. Permitted
       range is between -0.6 and 0 (inclusive) with a negative number referring to a sink.
   - name: invVarRespV1
+    since: 0.24.0
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Set point 1 in volts for inverter Volt-VAr response mode. Permitted range is between 200 and 300
+      Set point 1 in volts for inverter Volt-VAr response mode. Permitted range is between 200 and 300
       (inclusive).
   - name: invVarRespV2
+    since: 0.24.0
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Set point 2 in volts for inverter Volt-VAr response mode. Permitted range is between 200 and 300
+      Set point 2 in volts for inverter Volt-VAr response mode. Permitted range is between 200 and 300
       (inclusive).
   - name: invVarRespV3
+    since: 0.24.0
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Set point 3 in volts for inverter Volt-VAr response mode. Permitted range is between 200 and 300
+      Set point 3 in volts for inverter Volt-VAr response mode. Permitted range is between 200 and 300
       (inclusive).
   - name: invVarRespV4
+    since: 0.24.0
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Set point 4 in volts for inverter Volt-VAr response mode. Permitted range is between 200 and 300
+      Set point 4 in volts for inverter Volt-VAr response mode. Permitted range is between 200 and 300
       (inclusive).
   - name: invVoltVarRespMode
+    since: 0.24.0
+    isZbex: true
     type: Boolean
     nullable: true
     description: >-
-      \[ZBEX\] Volt-VAr response mode allows an inverter to consume (sink) or produce (source) reactive power depending
+      Volt-VAr response mode allows an inverter to consume (sink) or produce (source) reactive power depending
       on the measured voltage. This mode is further described in AS4777.2:2015, section 6.3.2.3. True implies the mode
       is enabled.
   - name: invVoltWattRespMode
+    since: 0.24.0
+    isZbex: true
     type: Boolean
     nullable: true
     description: >-
-      \[ZBEX\] Volt-Watt response mode allows an inverter to reduce is real power output depending on the measured
+      Volt-Watt response mode allows an inverter to reduce is real power output depending on the measured
       voltage. This mode is further described in AS4777.2:2015, section 6.3.2.2. True implies the mode is enabled.
   - name: invWattRespPAtV1
+    since: 0.24.0
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Power output set point 1 as a percentage of rated output for inverter Volt-Watt response mode. Permitted
+      Power output set point 1 as a percentage of rated output for inverter Volt-Watt response mode. Permitted
       range is between 0 and 0.2 (inclusive).
   - name: invWattRespPAtV2
+    since: 0.24.0
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Power output set point 2 as a percentage of rated output for inverter Volt-Watt response mode. Permitted
+      Power output set point 2 as a percentage of rated output for inverter Volt-Watt response mode. Permitted
       range is between 0 and 0.2 (inclusive).
   - name: invWattRespPAtV3
+    since: 0.24.0
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Power output set point 3 as a percentage of rated output for inverter Volt-Watt response mode. Permitted
+      Power output set point 3 as a percentage of rated output for inverter Volt-Watt response mode. Permitted
       range is between 0 and 0.2 (inclusive).
   - name: invWattRespPAtV4
+    since: 0.24.0
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Power output set point 4 as a percentage of rated output for inverter Volt-Watt response mode. Permitted
+      Power output set point 4 as a percentage of rated output for inverter Volt-Watt response mode. Permitted
       range is between 0 and 0.2 (inclusive).
   - name: invWattRespV1
+    since: 0.24.0
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Set point 1 in volts for inverter Volt-Watt response mode. Permitted range is between 244 and 265
+      Set point 1 in volts for inverter Volt-Watt response mode. Permitted range is between 244 and 265
       (inclusive).
   - name: invWattRespV2
+    since: 0.24.0
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Set point 2 in volts for inverter Volt-Watt response mode. Permitted range is between 244 and 265
+      Set point 2 in volts for inverter Volt-Watt response mode. Permitted range is between 244 and 265
       (inclusive).
   - name: invWattRespV3
+    since: 0.24.0
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Set point 3 in volts for inverter Volt-Watt response mode. Permitted range is between 244 and 265
+      Set point 3 in volts for inverter Volt-Watt response mode. Permitted range is between 244 and 265
       (inclusive).
   - name: invWattRespV4
+    since: 0.24.0
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Set point 4 in volts for inverter Volt-Watt response mode. Permitted range is between 244 and 265
+      Set point 4 in volts for inverter Volt-Watt response mode. Permitted range is between 244 and 265
       (inclusive).
   - name: maxIFault
     type: Double
@@ -172,18 +217,24 @@ attributes:
 
       The attribute shall be a positive value.
   - name: stopAtOverFreq
+    since: 0.24.0
+    isZbex: true
     type: Float
     nullable: true
-    description: \[ZBEX\] Over frequency (stop) in Hz. Permitted range is between 51 and 52 (inclusive)
+    description: Over frequency (stop) in Hz. Permitted range is between 51 and 52 (inclusive)
   - name: stopAtUnderFreq
+    since: 0.24.0
+    isZbex: true
     type: Float
     nullable: true
-    description: \[ZBEX\] Under frequency (stop) in Hz Permitted range is between 47 and 49 (inclusive)
+    description: Under frequency (stop) in Hz Permitted range is between 47 and 49 (inclusive)
   - name: sustainOpOvervoltLimit
+    since: 0.24.0
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Indicates the sustained operation overvoltage limit in volts, when the average voltage for a 10-minute
+      Indicates the sustained operation overvoltage limit in volts, when the average voltage for a 10-minute
       period exceeds the V¬nom-max.
 ancestors:
   - RegulatingCondEq

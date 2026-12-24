@@ -1,20 +1,24 @@
 name: Conductor
+since: 0.1.0
 description: >-
   Combination of conducting material with consistent electrical characteristics, building a single electrical system,
   used to carry current between points in the power system.
 attributes:
   - name: designRating
+    since: 0.29.0
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] The current rating in Amperes at the specified design temperature that can be used without the conductor
-      breaching physical network design limits.
+      The current rating in Amperes at the specified design temperature that can be used without the conductor breaching
+      physical network design limits.
   - name: designTemperature
+    since: 0.29.0
+    isZbex: true
     type: Temperature
     nullable: true
     description: >-
-      \[ZBEX\] The temperature in degrees Celsius for the network design of this conductor. Values are limited to
-      integers.
+      The temperature in degrees Celsius for the network design of this conductor. Values are limited to integers.
   - name: length
     type: Double
     nullable: true

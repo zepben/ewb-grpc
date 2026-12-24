@@ -26,14 +26,15 @@ class DiagramModelTest {
 
     private val terminal = Class(
         name = "Terminal",
-        attributes = mutableListOf(Attribute("phases", "PhaseCode"), Attribute("sequenceNumber", "Integer", nullable = true)),
+        attributes = mutableListOf(Attribute(name = "phases", type = "PhaseCode"), Attribute(name = "sequenceNumber", type = "Integer", nullable = true)),
         ancestors = mutableListOf("ACDCTerminal"),
         associations = mutableListOf(terminalToNode),
     )
 
     private val connectivityNode = Class(
         name = "ConnectivityNode",
-        description = """\[ZBEX\] Pretend extension.""",
+        isZbex = true,
+        description = "Pretend extension.",
         associations = mutableListOf(terminalToNode.swap()),
     )
 
@@ -41,12 +42,12 @@ class DiagramModelTest {
 
     private val phaseCode = Class(
         name = "PhaseCode",
-        attributes = mutableListOf(Attribute("ABC", null), Attribute("Y", null, description = "/[ZBEX/] Unknown phase.")),
+        attributes = mutableListOf(Attribute(name = "ABC", type = null), Attribute(name = "Y", isZbex = true, type = null, description = "Unknown phase.")),
     )
 
     private val conductingEquipment = Class(
         name = "ConductingEquipment",
-        associations = mutableListOf(Link("ConductingEquipment", "BaseVoltage", targetCardinality = "0..1", targetName = "baseVoltage")),
+        associations = mutableListOf(Link(source = "ConductingEquipment", target = "BaseVoltage", targetCardinality = "0..1", targetName = "baseVoltage")),
     )
 
     private val baseVoltage = Class(name = "BaseVoltage")

@@ -1,4 +1,7 @@
 name: Feeder
+since: 0.1.0
+services:
+  - Network
 description: >-
   A collection of equipment for organizational purposes, used for grouping distribution resources.
 
@@ -8,36 +11,44 @@ ancestors:
 associations:
   - source: Feeder
     target: LvFeeder
+    since: 0.33.0
+    isZbex: true
     sourceCardinality: 0..1
     sourceName: currentEnergizingFeeders
     sourceDescription: The HV/MV feeders that energize the LV feeder in the current state of the network.
     targetCardinality: 0..*
     targetName: currentlyEnergizedLvFeeders
-    targetDescription: \[ZBEX\] The LV feeders that are currently energized by this feeder.
+    targetDescription: The LV feeders that are currently energized by this feeder.
   - source: Feeder
     target: LvSubstation
+    since: 1.2.0
+    isZbex: true
     sourceCardinality: 0..1
     sourceName: currentEnergizingFeeders
-    sourceDescription: \[ZBEX\] The HV/MV feeders that energize the LV feeder in the current state of the network.
+    sourceDescription: The HV/MV feeders that energize the LV feeder in the current state of the network.
     targetCardinality: 0..*
     targetName: currentlyEnergizedLvSubstations
-    targetDescription: \[ZBEX\] The current energized LvSubstations of the feeder. Also used for naming purposes.
+    targetDescription: The current energized LvSubstations of the feeder. Also used for naming purposes.
   - source: Feeder
     target: LvFeeder
+    since: 0.22.0
+    isZbex: true
     sourceCardinality: 0..1
     sourceName: normalEnergizingFeeders
     sourceDescription: The HV/MV feeders that energize the LV feeder.
     targetCardinality: 0..*
     targetName: normalEnergizedLvFeeders
-    targetDescription: \[ZBEX\] The LV feeders that are normally energized by this feeder.
+    targetDescription: The LV feeders that are normally energized by this feeder.
   - source: Feeder
     target: LvSubstation
+    since: 1.2.0
+    isZbex: true
     sourceCardinality: 0..1
     sourceName: normalEnergizingFeeders
-    sourceDescription: \[ZBEX\] The HV/MV feeders that energize the LV feeder.
+    sourceDescription: The HV/MV feeders that energize the LV feeder.
     targetCardinality: 0..*
     targetName: normalEnergizedLvSubstations
-    targetDescription: \[ZBEX\] The normal energized LvSubstations of the feeder. Also used for naming purposes.
+    targetDescription: The normal energized LvSubstations of the feeder. Also used for naming purposes.
   - source: Feeder
     target: Substation
     sourceCardinality: 0..*

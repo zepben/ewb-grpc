@@ -1,4 +1,7 @@
 name: PowerTransformer
+since: 0.1.0
+services:
+  - Network
 description: >-
   An electrical device consisting of  two or more coupled windings, with or without a magnetic core, for introducing
   mutual coupling between electric circuits. Transformers can be used to control voltage and phase shift (active power
@@ -14,14 +17,17 @@ description: >-
   BaseVoltage should be used instead.
 attributes:
   - name: constructionKind
+    since: 0.19.0
     type: TransformerConstructionKind
     nullable: false
     description: The construction kind of this transformer
   - name: function
+    since: 0.19.0
     type: TransformerFunctionKind
     nullable: false
     description: The function of this transformer
   - name: transformerUtilisation
+    since: 0.9.0
     type: Double
     nullable: true
     description: >-

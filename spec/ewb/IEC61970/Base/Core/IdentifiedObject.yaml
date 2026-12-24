@@ -1,4 +1,5 @@
 name: IdentifiedObject
+since: 0.1.0
 description: >-
   This is a root class to provide common identification for all classes needing identification and naming attributes.
 attributes:
@@ -59,6 +60,7 @@ descendants:
 associations:
   - source: IdentifiedObject
     target: Name
+    since: 0.12.0
     targetCardinality: 0..*
     targetName: names
     targetDescription: All names of this identified object.

@@ -1,19 +1,26 @@
 name: RelayInfo
-description: \[ZBEX\] Relay Datasheet Information.
+since: 0.27.0
+isZbex: true
+services:
+  - Network
+description: Relay Datasheet Information.
 attributes:
   - name: curveSetting
+    isZbex: true
     type: String
     nullable: true
-    description: \[ZBEX\] The type of curve used for the Relay.
+    description: The type of curve used for the Relay.
   - name: recloseDelays
+    isZbex: true
     type: Double list
     nullable: true
     description: >-
-      \[ZBEX\] The reclose delays for this curve and relay type (in seconds). The index of the list is the reclose step,
+      The reclose delays for this curve and relay type (in seconds). The index of the list is the reclose step,
       and the value is the overall delay time.
   - name: recloseFast
+    isZbex: true
     type: Boolean
     nullable: true
-    description: \[ZBEX\] True if recloseDelays are associated with a fast Curve, False otherwise.
+    description: True if recloseDelays are associated with a fast Curve, False otherwise.
 ancestors:
   - AssetInfo

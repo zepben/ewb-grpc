@@ -1,7 +1,9 @@
 name: ProtectedSwitch
+since: 0.1.0
 description: A ProtectedSwitch is a switching device that can be operated by ProtectionEquipment.
 attributes:
   - name: breakingCapacity
+    since: 0.23.0
     type: Double
     nullable: true
     description: >-
@@ -15,9 +17,11 @@ descendants:
 associations:
   - source: ProtectedSwitch
     target: ProtectionRelayFunction
+    since: 0.27.0
+    isZbex: true
     sourceCardinality: 0..*
     sourceName: protectedSwitches
-    sourceDescription: \[ZBEX\] The ProtectedSwitches operated by this ProtectionRelayFunction.
+    sourceDescription: The ProtectedSwitches operated by this ProtectionRelayFunction.
     targetCardinality: 0..*
     targetName: relayFunctions
-    targetDescription: \[ZBEX\] The ProtectionRelayFunctions operating this ProtectedSwitch.
+    targetDescription: The ProtectionRelayFunctions operating this ProtectedSwitch.

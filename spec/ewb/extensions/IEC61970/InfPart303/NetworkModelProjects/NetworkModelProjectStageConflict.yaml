@@ -1,7 +1,12 @@
 name: NetworkModelProjectStageConflict
-description: \[ZBEX\] A conflict between the network model project state and the base network
+isZbex: true
+since: 1.9.0
+services:
+  - Inline
+description: A conflict between the network model project state and the base network
 attributes:
   - name: plannedCommissionedDate
+    isZbex: true
     type: DateTime
     description: The date expected for this stage to be commissioned
 ancestors:
@@ -9,9 +14,10 @@ ancestors:
 associations:
   - source: NetworkModelProjectStageConflict
     target: NetworkModelProjectStage
+    isZbex: true
     sourceCardinality: "1"
     sourceName: stage
-    sourceDescription: \[ZBEX\] The stage the conflicts belong too
+    sourceDescription: The stage the conflicts belong too
     targetCardinality: 0..*
     targetName: 0..*
-    targetDescription: \[ZBEX\] The conflicts of this stage against the base model.
+    targetDescription: The conflicts of this stage against the base model.
