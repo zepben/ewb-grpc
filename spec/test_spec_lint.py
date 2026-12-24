@@ -260,7 +260,7 @@ def test_file_names(tree, check):
     for path in sorted((SPEC_DIR / tree).rglob("*")):
         if not path.is_file():
             continue
-        rel = path.relative_to(SPEC_DIR)
+        rel = path.relative_to(SPEC_DIR).as_posix()
         if " " in path.name:
             violations.append(f"{rel}: file name contains a space")
         if path.suffix not in (".yaml", ".yml"):
