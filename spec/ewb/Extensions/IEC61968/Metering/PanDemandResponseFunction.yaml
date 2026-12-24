@@ -1,0 +1,14 @@
+name: PanDemandResponseFunction
+description: >-
+  [ZBEX] PAN function that an end device supports, distinguished by 'kind'.
+attributes:
+  - name: appliance
+    type: ControlledAppliance
+    nullable: true
+    description: '[ZBEX] Appliance being controlled.'
+  - name: kind
+    type: EndDeviceFunctionKind
+    nullable: false
+    description: '[ZBEX] Kind of this function.'
+ancestors:
+  - EndDeviceFunction
