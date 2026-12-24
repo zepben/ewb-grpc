@@ -1,14 +1,18 @@
 name: NetworkModelProjectComponent
 since: 1.9.0
-description: \[ZBEX\] Abstract class for both a network model project and network model change.
+isZbex: true
+description: Abstract class for both a network model project and network model change.
 attributes:
   - name: closed
+    isZbex: true
     type: DateTime
     description: When the component was closed.
   - name: created
+    isZbex: true
     type: DateTime
     description: When the component was created.
   - name: updated
+    isZbex: true
     type: DateTime
     description: When the component was last updated.
 ancestors:
@@ -19,6 +23,7 @@ descendants:
 associations:
   - source: NetworkModelProjectComponent
     target: NetworkModelProject
+    isZbex: true
     sourceCardinality: 0..*
     sourceName: children
     sourceDescription: Projects that are included in this parent project.

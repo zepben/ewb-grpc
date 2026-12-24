@@ -1,10 +1,8 @@
 package com.zepben.profilemanager.exporters
 
+import com.zepben.profilemanager.exporters.Docusaurus2Mdx.Companion.MAX_DESCENDANT_DEPTH
 import com.zepben.profilemanager.exporters.diagrams.DiagramPage
-import com.zepben.profilemanager.models.Class
-import com.zepben.profilemanager.models.Element
-import com.zepben.profilemanager.models.Package
-import com.zepben.profilemanager.models.Root
+import com.zepben.profilemanager.models.*
 import java.io.File
 
 class Docusaurus2Mdx(
@@ -42,7 +40,7 @@ class Docusaurus2Mdx(
             append(header(node.name))
             section(
                 "${if (node.isEnum) "Enum" else "Class"} Description",
-                node.description?.split("<br/>")?.joinToString("\n\n") { it.descriptionHtml() }.orEmpty()
+                node.descriptionHtml(),
             )
             if (node.isEnum)
                 section("Values", enumValuesTable(node))
@@ -189,7 +187,7 @@ class Docusaurus2Mdx(
             return "None"
 
         return jsxTable(listOf("Value", "Description")) {
-            node.attributes().forEach { appendRow(listOf(it.name.jsxSafe(), it.description.descriptionHtml())) }
+            node.attributes().forEach { appendRow(listOf(it.name.jsxSafe(), it.descriptionHtml())) }
         }
     }
 
@@ -247,14 +245,14 @@ class Docusaurus2Mdx(
      */
     private fun memberRows(c: Class): List<List<String>> {
         val attributeRows = c.attributes().map {
-            listOf(it.name.jsxSafe(), linkTo(it.type, c), it.description.descriptionHtml())
+            listOf(it.name.jsxSafe(), linkTo(it.type, c), it.descriptionHtml())
         }
         val associationRows = c.associations().map { association ->
             val cardinality = association.targetCardinality?.let { " ($it)" } ?: ""
             listOf(
                 (association.targetName ?: association.target).jsxSafe(),
                 linkTo(association.target, c) + cardinality,
-                association.targetDescription.descriptionHtml()
+                association.descriptionHtml()
             )
         }
         return attributeRows + associationRows
@@ -311,6 +309,7 @@ class Docusaurus2Mdx(
     }
 
     companion object {
+
         // Number of levels of descendants shown below the current class in the hierarchy tree; anything deeper is shown as "…".
         private const val MAX_DESCENDANT_DEPTH = 2
 
@@ -325,13 +324,16 @@ class Docusaurus2Mdx(
 
 }
 
-/**
- * [jsxSafe] text with any [ZBEX_MARKER] replaced by a [ZBEX_PILL].
- */
-private fun String?.descriptionHtml(): String = jsxSafe().replace(ZBEX_MARKER, ZBEX_PILL)
+private fun Boolean.toPill(): String = ZBEX_PILL.takeIf { this }.orEmpty()
+private fun String?.toHtml(): String =
+    orEmpty().split("<br/>").joinToString("\n\n") { it.jsxSafe() }
+
+private fun Class.descriptionHtml(): String = isZbex.toPill() + description.toHtml()
+private fun Attribute.descriptionHtml(): String = isZbex.toPill() + description.toHtml()
+private fun Link.descriptionHtml(): String = isZbex.toPill() + targetDescription.toHtml()
 
 /**
- * Escapes text so MDX treats it as literal text rather than JSX/markdown syntax, converting newlines to explicit line breaks.
+ * Escapes text so MDX treats it as literal text rather than JSX/Markdown syntax, converting newlines to explicit line breaks.
  * Markdown-escaped brackets (`\[`, `\]`) are unescaped first, as they would otherwise be rendered with their backslashes.
  */
 private fun String?.jsxSafe(): String = this?.replace("\\[", "[")

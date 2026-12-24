@@ -1,33 +1,37 @@
 name: Loop
 since: 0.1.0
+isZbex: true
 services:
   - Network
 description: >-
-  \[ZBEX\] Sub-transmission circuits are usually arranged in loops so that a single line failure does not cut off
+  Sub-transmission circuits are usually arranged in loops so that a single line failure does not cut off
   service to many customers for more than a short time.
 ancestors:
   - IdentifiedObject
 associations:
   - source: Loop
     target: Circuit
+    isZbex: true
     sourceCardinality: 0..1
     sourceName: loop
-    sourceDescription: \[ZBEX\] The loop containing this circuit.
+    sourceDescription: The loop containing this circuit.
     targetCardinality: 0..*
     targetName: circuits
-    targetDescription: \[ZBEX\] Sub-transmission circuits that form part of this loop.
+    targetDescription: Sub-transmission circuits that form part of this loop.
   - source: Loop
     target: Substation
+    isZbex: true
     sourceCardinality: 0..*
     sourceName: energizedLoops
-    sourceDescription: \[ZBEX\] The loops that are energizing this substation.
+    sourceDescription: The loops that are energizing this substation.
     targetCardinality: 0..*
     targetName: energizingSubstations
-    targetDescription: \[ZBEX\] Substations that are energized by this loop.
+    targetDescription: Substations that are energized by this loop.
   - source: Loop
     target: Substation
+    isZbex: true
     sourceCardinality: 0..*
     sourceName: loops
     targetCardinality: 0..*
     targetName: substations
-    targetDescription: \[ZBEX\] The substations that normally energize this loop.
+    targetDescription: The substations that normally energize this loop.

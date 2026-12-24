@@ -47,9 +47,8 @@ LIST_TYPE_SUFFIX = " list"
 ENUM = "enum"
 
 CAMEL_CASE = re.compile(r"^[a-z][A-Za-z0-9]*$")
-ZBEX = "[ZBEX]"
 # Matches the marker and the escaped forms of it found in older spec files, as profile-manager's Zbex.kt does.
-ZBEX_MARKER = re.compile(r"[\\/]?\[ZBEX[\\/]?]")
+OLD_ZBEX_MARKER = re.compile(r"[\\/]?\[ZBEX[\\/]?]")
 
 
 class KnownViolationsWarning(UserWarning):
@@ -198,10 +197,6 @@ def schema_error(error: ValidationError) -> str:
         duplicates = sorted({i for i in items if items.count(i) > 1})
         return f"{where}: has duplicate items {', '.join(duplicates)}"
     return f"{where}: {error.message}"
-
-
-def is_zbex(description: str | None) -> bool:
-    return ZBEX_MARKER.match((description or "").lstrip()) is not None
 
 
 def descriptions(f: SpecFile) -> list[tuple[str, str]]:
@@ -448,24 +443,18 @@ def test_diagrams_resolve(tree, check):
 
 
 @ewb_only
-def test_zbex_is_unescaped_and_leading(tree, check):
+def test_zbex_is_not_in_description(tree, check):
     """
     Applies to class, metadata, attribute and association descriptions in ewb:
 
-    - The marker is always the plain `[ZBEX]`, never an escaped form such as `\\[ZBEX\\]` or `/[ZBEX/]`. Quote the
-      value, or use a `>-` block, when a description starts with it.
-    - `[ZBEX]` only appears at the start of a description.
+    - The marker used to be at the start of the description. Check they have all been removed.
     """
     violations = []
     for f in spec_files("ewb"):
         for where, description in descriptions(f):
-            markers = ZBEX_MARKER.findall(description)
-            if escaped := sorted({m for m in markers if m != ZBEX}):
-                violations.append(
-                    f"{where}: {', '.join(escaped)} must be written as {ZBEX}"
-                )
-            elif markers and not description.lstrip().startswith(ZBEX):
-                violations.append(f"{where}: {ZBEX} must start the description")
+            markers = OLD_ZBEX_MARKER.findall(description)
+            if markers:
+                violations.append(f"{where}: [ZBEX] can no longer be included in the description")
     check(violations)
 
 
@@ -473,10 +462,22 @@ def test_zbex_is_unescaped_and_leading(tree, check):
 def test_extensions_are_zbex(tree, check):
     check(
         [
-            f"{f.rel}: classes under extensions must start their description with {ZBEX}"
+            f"{f.rel}: classes under extensions must be marked as ZBEX"
             for f in class_files("ewb")
             if f.path.relative_to(SPEC_DIR / "ewb").parts[0] == "extensions"
-            and not (f.data.get("description") or "").lstrip().startswith(ZBEX)
+            and not (f.data.get("isZbex"))
+        ]
+    )
+
+
+@ewb_only
+def test_zbex_classes_are_extensions(tree, check):
+    check(
+        [
+            f"{f.rel}: classes marked as ZBEX must be under extensions"
+            for f in class_files("ewb")
+            if f.data.get("isZbex")
+            and not (f.path.relative_to(SPEC_DIR / "ewb").parts[0] == "extensions")
         ]
     )
 
@@ -485,11 +486,11 @@ def test_extensions_are_zbex(tree, check):
 def test_zbex_class_attributes_are_zbex(tree, check):
     check(
         [
-            f"{f.rel} attribute {a.get('name')}: attributes of a {ZBEX} class must also be {ZBEX}"
+            f"{f.rel} attribute {a.get('name')}: attributes of a ZBEX class must also be ZBEX"
             for f in class_files("ewb")
-            if is_zbex(f.data.get("description"))
+            if f.data.get("isZbex")
             for a in f.attributes()
-            if not (a.get("description") or "").lstrip().startswith(ZBEX)
+            if not (a.get("isZbex") or False)
         ]
     )
 

@@ -8,6 +8,7 @@ data class Class(
     @Transient override val id: Int = 0,
     override val name: String,
     val since: String? = null,
+    val isZbex: Boolean = false,
     val services: List<ServiceName>? = null,
     var type: String? = null,
     val description: String? = null,

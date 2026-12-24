@@ -9,6 +9,7 @@
   "properties": {
     "name": { "type": "string" },
     "since": { "$ref": "#/$defs/since" },
+    "isZbex": { "type": "boolean" },
     "services": { "type": "array", "items": { "type": "string", "enum": ["Customer", "Diagram", "Network", "Variant"] }, "uniqueItems": true },
     "type": { "const": "enum" },
     "description": { "type": "string" },
@@ -32,6 +33,7 @@
       "properties": {
         "name": { "type": "string" },
         "since": { "$ref": "#/$defs/since" },
+        "isZbex": { "type": "boolean" },
         "type": { "type": "string" },
         "nullable": { "type": "boolean" },
         "description": { "type": "string" }
@@ -45,6 +47,7 @@
         "source": { "type": "string" },
         "target": { "type": "string" },
         "since": { "$ref": "#/$defs/since" },
+        "isZbex": { "type": "boolean" },
         "sourceCardinality": { "$ref": "#/$defs/cardinality" },
         "sourceName": { "type": "string" },
         "sourceDescription": { "type": "string" },

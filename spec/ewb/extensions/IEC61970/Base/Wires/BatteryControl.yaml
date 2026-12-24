@@ -1,30 +1,35 @@
 name: BatteryControl
 since: 0.33.0
+isZbex: true
 services:
   - Network
-description: \[ZBEX\] Describes behaviour specific to controlling batteries.
+description: Describes behaviour specific to controlling batteries.
 attributes:
   - name: chargingRate
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Charging rate (input power) in percentage of maxP. The field must be set to a non-negative value between
+      Charging rate (input power) in percentage of maxP. The field must be set to a non-negative value between
       0 and 1. (Unit - Percent)
   - name: controlMode
+    isZbex: true
     type: BatteryControlMode
     nullable: false
-    description: \[ZBEX\] Mode of operation for the dispatch (charging/discharging) function of BatteryControl.
+    description: Mode of operation for the dispatch (charging/discharging) function of BatteryControl.
   - name: dischargingRate
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Discharge rate (output power) in percentage of maxP. The field must be set to a non-negative value
+      Discharge rate (output power) in percentage of maxP. The field must be set to a non-negative value
       between 0 and 1. (Unit - Percent)
   - name: reservePercent
+    isZbex: true
     type: Double
     nullable: true
     description: >-
-      \[ZBEX\] Percentage of the rated storage capacity that should be reserved during normal operations. This reserve
+      Percentage of the rated storage capacity that should be reserved during normal operations. This reserve
       acts as a safeguard, preventing the energy level from dropping below this threshold under standard conditions. The
       field must be set to a non-negative value between 0 and 1. (Unit - Percent)
 ancestors:

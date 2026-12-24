@@ -8,9 +8,10 @@ description: >-
 attributes:
   - name: approvedInverterCapacity
     since: 0.24.0
+    isZbex: true
     type: Integer
     nullable: true
-    description: \[ZBEX\] The approved inverter capacity at this UsagePoint in volt-amperes.
+    description: The approved inverter capacity at this UsagePoint in volt-amperes.
   - name: connectionCategory
     since: 0.15.0
     type: String
@@ -41,9 +42,10 @@ associations:
   - source: UsagePoint
     target: ContactDetails
     since: 1.1.0
+    isZbex: true
     targetCardinality: 0..*
     targetName: contacts
-    targetDescription: \[ZBEX\] All contact details for this UsagePoint.
+    targetDescription: All contact details for this UsagePoint.
   - source: UsagePoint
     target: EndDevice
     sourceCardinality: 0..*

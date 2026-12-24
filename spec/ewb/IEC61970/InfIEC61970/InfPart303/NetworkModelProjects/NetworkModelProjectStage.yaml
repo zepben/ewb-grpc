@@ -5,23 +5,27 @@ services:
 description: A specific phase in a network model project.
 attributes:
   - name: baseModelVersion
+    isZbex: true
     type: String
-    description: \[ZBEX\] The version of the base model this stage was imported against.
+    description: The version of the base model this stage was imported against.
   - name: commissionedDate
     type: DateTime
     description: The date this stage was commissioned.
   - name: confidenceLevel
+    isZbex: true
     type: Integer
-    description: \[ZBEX\] The percentage confidence that this project will be committed to.
+    description: The percentage confidence that this project will be committed to.
   - name: lastConflictCheckedAt
+    isZbex: true
     type: DateTime
-    description: \[ZBEX\] The time the last conflict check occurred.
+    description: The time the last conflict check occurred.
   - name: plannedCommissionedDate
     type: DateTime
     description: The date expected for this stage to be commissioned.
   - name: userComments
+    isZbex: true
     type: String
-    description: \[ZBEX\] User comments
+    description: User comments
 ancestors:
   - NetworkModelProjectComponent
 associations:
@@ -43,14 +47,16 @@ associations:
     targetDescription: NetworkModelProjectStage representing the "from" stage.
   - source: NetworkModelProjectStage
     target: EquipmentContainer
+    isZbex: true
     targetCardinality: 0..*
     targetName: equipmentContainers
-    targetDescription: \[ZBEX\] The equipment containers this stage is related to.
+    targetDescription: The equipment containers this stage is related to.
   - source: NetworkModelProjectStage
     target: ChangeSet
+    isZbex: true
     sourceCardinality: "1"
     sourceName: changeSet
-    sourceDescription: \[ZBEX\] The set of changes that this stage of the project will do.
+    sourceDescription: The set of changes that this stage of the project will do.
     targetCardinality: "1"
     targetName: networkModelProjectStage
-    targetDescription: \[ZBEX\] NetworkModelProjectStage this ChangeSet belongs too.
+    targetDescription: NetworkModelProjectStage this ChangeSet belongs too.
