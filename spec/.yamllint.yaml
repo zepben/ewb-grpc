@@ -1,0 +1,24 @@
+extends: default
+
+rules:
+  document-start: disable
+  truthy:
+    check-keys: false
+  indentation:
+    spaces: 2
+    indent-sequences: true
+  # TC57CIM is ignored for rules that conflict with the imported CIM descriptions, see LESSONS.md.
+  # known_violations.yaml holds full violation messages, which are often longer.
+  line-length:
+    max: 120
+    ignore: |
+      TC57CIM/
+      known_violations.yaml
+  new-lines:
+    type: unix
+  empty-lines:
+    max: 2
+    max-start: 0
+    max-end: 0
+    ignore: |
+      TC57CIM/

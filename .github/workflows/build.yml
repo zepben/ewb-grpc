@@ -101,3 +101,65 @@ jobs:
         run: |
           ./build.sh
           dart analyze --fatal-infos
+
+  cim-ple-tests:
+    container: python:3.10
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache python deps
+        uses: actions/cache@v4
+        with:
+          path: /pipcache
+          key: pip-cim-ple
+
+      - name: Test cim-ple
+        working-directory: cim-ple
+        run: |
+          mkdir -p /pipcache
+          pip install --cache-dir /pipcache -e ".[test]"
+          python -m pytest
+
+  profile-manager-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: corretto
+          java-version: '11'
+
+      # The Gradle wrapper jar is gitignored, so install the version pinned in gradle-wrapper.properties.
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.4'
+
+      - name: Test profile-manager
+        working-directory: profile-manager
+        run: gradle test --console=plain
+
+  spec-lint:
+    container: python:3.12
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Cache python deps
+        uses: actions/cache@v4
+        with:
+          path: /pipcache
+          key: pip-spec-lint
+
+      - name: Install dependencies
+        run: |
+          mkdir -p /pipcache
+          pip install --cache-dir /pipcache jsonschema pytest pyyaml yamllint
+
+      - name: Lint spec formatting
+        working-directory: spec
+        run: yamllint --strict -c .yamllint.yaml .
+
+      - name: Lint spec model
+        run: python -m pytest spec -q -p no:cacheprovider
